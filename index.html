@@ -2,456 +2,635 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<!-- Настройки для iPhone (PWA) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DymQuiz">
-<title>DYMSHOP • Табачный Квиз</title>
-
-<!-- Иконка для iPhone (можно заменить на свою картинку logo.png 180x180) -->
-<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2913/2913437.png">
-
+<meta name="apple-mobile-web-app-title" content="DYMSHOP">
+<link rel="apple-touch-icon" href="logo.png">
+<title>DYMSHOP PENZA • Квизы и База знаний</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-@font-face {
-  font-family: 'Soyuz Grotesk';
-  src: local('Soyuz Grotesk'), local('SoyuzGrotesk'), url('fonts/soyuz-grotesk.woff2') format('woff2');
-  font-weight: 400 800;
-  font-display: swap;
+:root{
+  --bg:#121212; --red:#E51A2E; --white:#FFFFFF; --yellow:#F5A623;
+  --steel:#8a9299; --panel:#1b1b1b; --panel2:#242424; --deep:#0c0c0c;
+  --font-logo:'Anton',Impact,sans-serif; --font-body:'Montserrat',sans-serif;
 }
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--white);font-family:var(--font-body);
+ min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
 
-:root {
-  --bg: #242424;
-  --panel: #2e2e2e;
-  --panel2: #383838;
-  --deep: #1d1d1d;
-  --red: #e30613;
-  --red-soft: rgba(227,6,19,.14);
-  --yellow: #ffd700;
-  --yellow-soft: rgba(255,215,0,.12);
-  --white: #f2f2f2;
-  --gray: #9a9a9a;
-  --green: #4caf50;
-  --font-head: 'Soyuz Grotesk','Montserrat',sans-serif;
-  --font-body: 'Montserrat','Soyuz Grotesk',sans-serif;
-  --r-lg: 28px;
-  --r-md: 20px;
-  --r-sm: 14px;
-}
+/* ===== ТЕКСТУРА: бетон + кирпич + шум ===== */
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+ background:
+  repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 2px, transparent 2px 46px),
+  repeating-linear-gradient(90deg, rgba(255,255,255,.022) 0 2px, transparent 2px 92px);}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.06;
+ background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");}
 
-* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
-html { scroll-behavior:smooth; }
-body {
-  background: var(--bg);
-  background-image: radial-gradient(1200px 600px at 80% -10%, rgba(227,6,19,.06), transparent 60%),
-                    radial-gradient(900px 500px at 10% 110%, rgba(255,215,0,.05), transparent 60%);
-  color: var(--white);
-  font-family: var(--font-body);
-  min-height: 100vh;
-  overflow-x: hidden;
-  padding-bottom: env(safe-area-inset-bottom); /* Для iPhone без кнопки */
-}
+.ysh{position:fixed;pointer-events:none;z-index:1;background:var(--yellow)}
+.ysh.a{width:340px;height:340px;border-radius:50%;top:-140px;right:-120px;opacity:.12}
+.ysh.b{width:220px;height:220px;border-radius:50%;bottom:-90px;left:-80px;opacity:.10}
+.ysh.c{width:14px;height:220px;top:18%;right:4%;transform:rotate(24deg);opacity:.12;border-radius:8px}
 
-.shape { position: fixed; pointer-events: none; z-index: 0; }
-.sh-ring { width: 380px; height: 380px; border-radius: 50%; border: 22px solid var(--red-soft); top: -120px; right: -100px; animation: spin 60s linear infinite; }
-.sh-ring2 { width: 260px; height: 260px; border-radius: 50%; border: 14px solid var(--yellow-soft); bottom: 6%; left: -110px; animation: spin 45s linear infinite reverse; }
-.sh-ball { width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.10), rgba(255,255,255,.02) 70%); top: 42%; right: 5%; animation: bob 9s ease-in-out infinite; }
-.sh-ball2 { width: 70px; height: 70px; border-radius: 50%; background: var(--red-soft); top: 20%; left: 7%; animation: bob 7s ease-in-out infinite reverse; }
-.sh-tri1, .sh-tri2, .sh-tri3 { width:0; height:0; }
-.sh-tri1 { border-left:26px solid transparent; border-right:26px solid transparent; border-bottom:46px solid var(--yellow-soft); top:16%; right:14%; animation: bob 11s ease-in-out infinite; }
-.sh-tri2 { border-left:20px solid transparent; border-right:20px solid transparent; border-bottom:36px solid var(--red-soft); bottom:24%; left:5%; animation: bob 8s ease-in-out infinite reverse; }
-.sh-tri3 { border-left:15px solid transparent; border-right:15px solid transparent; border-bottom:27px solid rgba(255,255,255,.06); top:64%; right:9%; animation: bob 10s ease-in-out infinite; }
-.sh-dots { width: 110px; height: 110px; top: 30%; left: 3%; background-image: radial-gradient(rgba(255,255,255,.10) 2.5px, transparent 2.5px); background-size: 20px 20px; animation: bob 12s ease-in-out infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes bob { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-22px) rotate(8deg); } }
+/* ===== Дым (табаки) ===== */
+.smoke{position:fixed;inset:0;pointer-events:none;z-index:1;display:none}
+body.theme-tobacco .smoke{display:block}
+.smoke i{position:absolute;border-radius:50%;filter:blur(30px);opacity:.10;animation:drift 16s ease-in-out infinite}
+.smoke i:nth-child(1){width:420px;height:420px;left:-80px;top:20%;background:radial-gradient(circle,#fff,transparent 70%)}
+.smoke i:nth-child(2){width:340px;height:340px;right:-60px;top:50%;background:radial-gradient(circle,#c96a2a,transparent 70%);animation-delay:-6s}
+.smoke i:nth-child(3){width:280px;height:280px;left:35%;top:-80px;background:radial-gradient(circle,#E51A2E,transparent 70%);animation-delay:-11s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.15)}}
 
-header {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(36,36,36,.85); backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255,255,255,.07);
-  padding: 16px 20px; padding-top: calc(16px + env(safe-area-inset-top));
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
-}
-.logo {
-  font-family: var(--font-head); font-size: 20px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
-  background: linear-gradient(90deg,#fff,var(--red),var(--yellow),#fff); background-size: 300% 100%;
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
-  animation: shimmer 5s linear infinite; white-space: nowrap;
-}
-@keyframes shimmer { to { background-position: 300% 0; } }
+/* ===== Техно-фон (подики) ===== */
+.techfx{position:fixed;inset:0;pointer-events:none;z-index:1;display:none;
+ background:
+  linear-gradient(rgba(138,146,153,.05) 1px,transparent 1px) 0 0/100% 44px,
+  linear-gradient(90deg,rgba(138,146,153,.05) 1px,transparent 1px) 0 0/44px 100%;}
+body.theme-pods .techfx{display:block}
+.techfx::after{content:'';position:absolute;left:0;right:0;height:2px;top:0;
+ background:linear-gradient(90deg,transparent,rgba(229,26,46,.5),transparent);animation:scan 7s linear infinite}
+@keyframes scan{to{top:100%}}
 
-.hdr-right { display:flex; align-items:center; gap:10px; }
-.icon-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--panel); border: 1px solid rgba(255,255,255,.10); color: var(--white); font-size: 18px; cursor: pointer; transition: .25s; display:flex; align-items:center; justify-content:center; }
-.icon-btn:hover { background: var(--panel2); transform: scale(1.08); }
-.tabs { display:flex; gap:8px; }
-.tab { padding: 10px 18px; border-radius: 40px; background: transparent; border: 2px solid var(--yellow); color: var(--yellow); font-family: var(--font-head); font-weight: 700; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: .25s; }
-.tab:hover { background: var(--yellow-soft); }
-.tab.active { background: var(--red); border-color: var(--red); color:#fff; box-shadow: 0 6px 20px rgba(227,6,19,.35); }
+/* ===== Шапка ===== */
+header{position:sticky;top:0;z-index:60;background:rgba(12,12,12,.88);backdrop-filter:blur(14px);
+ border-bottom:2px solid var(--red);padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top));
+ display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logoimg{height:40px;display:block}
+.logotext{font-family:var(--font-logo);font-size:26px;letter-spacing:1px;text-transform:uppercase;display:none}
+.logotext b{color:var(--red)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.navbtn{min-height:44px;padding:10px 18px;border-radius:6px;border:1px solid rgba(255,255,255,.14);
+ background:transparent;color:var(--white);font-family:var(--font-body);font-weight:800;font-size:12px;
+ letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;transition:.22s;position:relative;overflow:hidden}
+.navbtn::before{content:'';position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--red);transition:.25s}
+.navbtn:hover{border-color:var(--red);transform:translateY(-2px)}
+.navbtn:hover::before{width:100%}
+.navbtn:active{transform:scale(.96)}
+.navbtn.active{background:var(--red);border-color:var(--red);box-shadow:0 6px 22px rgba(229,26,46,.4)}
+.hbtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:var(--panel);
+ color:#fff;font-size:16px;font-weight:800;cursor:pointer;transition:.22s;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.hbtn:hover{background:var(--red);transform:scale(1.1) rotate(-6deg)}
 
-.container { position: relative; z-index: 5; max-width: 1150px; margin: 0 auto; padding: 24px 16px 70px; }
+main{position:relative;z-index:5;max-width:1180px;width:100%;margin:0 auto;padding:26px 16px 90px;flex:1}
+.view{display:none}
+.view.on{display:block;animation:fadeUp .45s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
-.hud { display:flex; justify-content:center; align-items:center; gap:16px; margin-bottom:24px; flex-wrap:wrap; }
-.hud-item { background: var(--panel); border-radius: 40px; padding: 8px 18px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gray); border: 1px solid rgba(255,255,255,.07); }
-.hud-item b { color: var(--yellow); font-size: 16px; margin-left: 6px; }
-.hud-item b.red { color: var(--red); }
-.dots { display:flex; gap:8px; align-items:center; }
-.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--panel2); border:1px solid rgba(255,255,255,.12); transition:.3s; }
-.dot.on { background: var(--yellow); box-shadow: 0 0 12px rgba(255,215,0,.6); transform: scale(1.2); }
-.dot.done-ok { background: var(--green); box-shadow: 0 0 10px rgba(76,175,80,.5); }
-.dot.done-bad { background: var(--red); box-shadow: 0 0 10px rgba(227,6,19,.5); }
+/* ===== Главная ===== */
+.hero{text-align:center;padding:34px 0 26px}
+.hero h1{font-family:var(--font-logo);font-size:clamp(44px,9vw,92px);letter-spacing:2px;line-height:.95;text-transform:uppercase}
+.hero h1 .penza{display:inline-block;background:var(--red);padding:2px 22px 6px;transform:skew(-9deg) rotate(-1.5deg);box-shadow:6px 6px 0 rgba(0,0,0,.5)}
+.hero p{color:#bdbdbd;margin-top:12px;font-size:13px;letter-spacing:3px;text-transform:uppercase}
+.home-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:30px}
+.hcard{border-radius:14px;padding:26px 22px;cursor:pointer;transition:.3s;border:1px solid rgba(255,255,255,.1);
+ background:linear-gradient(160deg,#1d1d1d,#151515);text-align:left;position:relative;overflow:hidden;min-height:170px}
+.hcard:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.hcard:active{transform:scale(.97)}
+.hcard .ico{font-size:34px;margin-bottom:12px;display:block}
+.hcard h3{font-family:var(--font-logo);font-size:24px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.hcard p{color:#a8a8a8;font-size:13px;line-height:1.5}
+.hcard.pods{border-top:4px solid var(--steel)}
+.hcard.pods:hover{border-color:var(--steel);box-shadow:0 0 30px rgba(229,26,46,.25),0 18px 40px rgba(0,0,0,.55)}
+.hcard.tob{border-top:4px solid #c96a2a}
+.hcard.tob:hover{border-color:#c96a2a}
+.hcard.info{border-top:4px solid var(--yellow)}
+.hcard::after{content:'';position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;background:var(--red);opacity:.08;transition:.35s}
+.hcard:hover::after{transform:scale(1.6);opacity:.14}
+.socials{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.soc{min-height:48px;padding:12px 26px;border-radius:40px;text-decoration:none;color:#fff;font-weight:800;font-size:13px;letter-spacing:1px;text-transform:uppercase;transition:.25s;border:2px solid}
+.soc.vk{border-color:#2787F5;color:#2787F5}
+.soc.tg{border-color:#229ED9;color:#229ED9}
+.soc:hover{transform:translateY(-3px);color:#fff}
+.soc.vk:hover{background:#2787F5}
+.soc.tg:hover{background:#229ED9}
 
-.photo-wrap { display:flex; justify-content:center; margin-bottom: 24px; }
-.photo-box { width: 280px; height: 280px; border-radius: var(--r-lg); background: var(--deep); display:flex; align-items:center; justify-content:center; overflow:hidden; position: relative; animation: glow 3.2s ease-in-out infinite; }
-@media (min-width: 600px) { .photo-box { width: 330px; height: 330px; } }
-@keyframes glow {
-  0%,100% { box-shadow: 0 0 0 3px var(--red), 0 14px 44px rgba(0,0,0,.5), 0 0 26px rgba(227,6,19,.25); }
-  50%     { box-shadow: 0 0 0 3px var(--yellow), 0 14px 44px rgba(0,0,0,.5), 0 0 34px rgba(255,215,0,.22); }
-}
-.photo-box img { max-width:100%; max-height:100%; object-fit:contain; transition:.4s; }
+/* ===== HUD квиза ===== */
+.qhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.qtitle{font-family:var(--font-logo);font-size:26px;text-transform:uppercase;letter-spacing:1px}
+.hud{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.hud-item{background:var(--panel);border:1px solid rgba(255,255,255,.1);border-radius:40px;padding:8px 18px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#9a9a9a}
+.hud-item b{color:var(--yellow);font-size:15px;margin-left:5px}
+.hud-item b.red{color:var(--red)}
+.pbar{height:8px;border-radius:8px;background:var(--panel2);overflow:hidden;margin:10px 0 22px;border:1px solid rgba(255,255,255,.07)}
+.pfill{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--red),var(--yellow));transition:width .6s cubic-bezier(.3,.9,.3,1)}
 
-.question-row { background: var(--panel); border-radius: var(--r-md); padding: 18px 20px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,.06); box-shadow: 0 8px 24px rgba(0,0,0,.28); animation: rise .45s cubic-bezier(.2,.9,.3,1.2); }
-@keyframes rise { from { opacity:0; transform: translateY(26px) scale(.97); } to { opacity:1; transform:none; } }
-.question-text { font-family: var(--font-head); font-size: 14px; color: var(--yellow); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
-.question-text::before { content:'▸ '; color: var(--red); }
-.options { display:flex; flex-wrap:wrap; gap:10px; }
-.option { padding: 12px 20px; border-radius: 40px; background: var(--panel2); border: 2px solid rgba(255,255,255,.10); color: var(--white); font-family: var(--font-body); font-size: 14px; font-weight: 600; cursor: pointer; transition: .2s; text-align:center; flex: 1 1 40%; min-width: 120px; }
-@media (min-width: 600px) { .option { flex: 0 1 auto; min-width: 140px; } }
-.option:hover:not(:disabled) { border-color: var(--yellow); background:#424242; transform: translateY(-2px); }
-.option:active:not(:disabled) { transform: scale(0.96); }
-.option.correct { background:#1f4d2b; border-color: var(--green); color:#8ce99a; animation: pop .35s; }
-.option.wrong { background:#571f24; border-color: var(--red); color:#ff8b94; animation: shake .4s; }
-.option:disabled { cursor:default; opacity: 0.9; }
-@keyframes pop { 50% { transform: scale(1.05); } }
-@keyframes shake { 20%{transform:translateX(-5px)} 40%{transform:translateX(5px)} 60%{transform:translateX(-3px)} 80%{transform:translateX(3px)} }
+/* ===== Фото ===== */
+.photowrap{display:flex;justify-content:center;margin-bottom:24px}
+.photobox{width:290px;height:290px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--deep);transition:.3s}
+@media(min-width:640px){.photobox{width:340px;height:340px}}
+.photobox img{max-width:100%;max-height:100%;object-fit:contain}
+body.theme-pods .photobox{border:2px solid var(--steel);border-radius:8px;
+ clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+ box-shadow:0 0 0 1px rgba(229,26,46,.5),0 0 34px rgba(229,26,46,.28);animation:neon 2.6s ease-in-out infinite}
+@keyframes neon{50%{box-shadow:0 0 0 1px rgba(229,26,46,.9),0 0 52px rgba(229,26,46,.45)}}
+body.theme-tobacco .photobox{border-radius:24px;border:2px solid rgba(245,166,35,.35);box-shadow:0 16px 44px rgba(0,0,0,.5),0 0 30px rgba(201,106,42,.18)}
 
-.round-summary { background: linear-gradient(135deg, var(--panel), #333); border-radius: var(--r-md); padding: 24px 20px; text-align:center; border: 1px solid rgba(255,255,255,.08); animation: rise .5s cubic-bezier(.2,.9,.3,1.2); }
-.round-summary h2 { font-family: var(--font-head); font-size: 22px; margin-bottom: 8px; }
-.round-summary .rs-line { color: var(--gray); font-size: 13px; margin: 4px 0; }
-.round-summary .rs-line b { color: var(--yellow); }
-.round-summary .rs-score { font-size: 36px; font-weight: 900; margin: 10px 0; font-family: var(--font-head); }
-.rs-score.perfect { color: var(--green); text-shadow: 0 0 24px rgba(76,175,80,.5); }
-.rs-score.good { color: var(--yellow); }
-.rs-score.bad { color: var(--red); }
-.next-tobacco { margin-top: 18px; padding: 16px 40px; border:none; border-radius: 40px; background: linear-gradient(90deg, var(--red), #ff5a3c); color:#fff; font-family: var(--font-head); font-size: 15px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition:.25s; box-shadow: 0 10px 28px rgba(227,6,19,.4); width: 100%; max-width: 300px; }
-.next-tobacco:active { transform: scale(0.97); }
+/* ===== Карточки вопросов ===== */
+.qcard{background:var(--panel);border:1px solid rgba(255,255,255,.08);padding:20px 22px;margin-bottom:14px;animation:fadeUp .45s both}
+body.theme-pods .qcard{border-radius:8px;border-left:3px solid var(--steel);
+ clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+body.theme-tobacco .qcard{border-radius:20px;border-left:3px solid rgba(201,106,42,.6);background:linear-gradient(160deg,#1c1613,#171210)}
+.qtext{font-size:14px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--yellow);margin-bottom:14px}
+.qtext::before{content:'▸ ';color:var(--red)}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{min-height:50px;padding:13px 22px;border-radius:10px;background:var(--panel2);border:2px solid rgba(255,255,255,.12);
+ color:#fff;font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;transition:.25s;flex:1 1 42%;text-align:center}
+body.theme-tobacco .opt{border-radius:40px}
+.opt:hover:not(:disabled){border-color:var(--yellow);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.opt:active:not(:disabled){transform:scale(.95)}
+.opt.correct{background:#173d1f;border-color:#4caf50;color:#8ce99a;animation:pop .55s}
+.opt.wrong{background:#47141a;border-color:var(--red);color:#ff8b94;animation:shake .6s}
+.opt:disabled{cursor:default;opacity:.9}
+.opt.imgopt{flex:1 1 28%;min-width:110px;padding:8px;background:var(--deep)}
+.opt.imgopt img{width:100%;height:110px;object-fit:contain;border-radius:6px;pointer-events:none}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.1)}70%{transform:scale(.97)}100%{transform:scale(1)}}
+@keyframes shake{15%{transform:translateX(-8px)}30%{transform:translateX(8px)}45%{transform:translateX(-6px)}60%{transform:translateX(6px)}75%{transform:translateX(-3px)}90%{transform:translateX(3px)}}
 
-.study-tools { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; align-items:center; }
-.search { flex:1; min-width: 200px; padding: 12px 20px; border-radius: 40px; background: var(--panel); border: 1px solid rgba(255,255,255,.10); color: var(--white); font-family: var(--font-body); font-size: 14px; outline:none; transition:.25s; }
-.search:focus { border-color: var(--yellow); box-shadow: 0 0 0 3px var(--yellow-soft); }
-.chips-wrap { display:flex; gap:8px; flex-wrap:wrap; width: 100%; overflow-x: auto; padding-bottom: 5px; }
-.chip { padding: 8px 16px; border-radius: 30px; border:1px solid rgba(255,255,255,.12); background: var(--panel); color: var(--gray); font-size: 11px; font-weight:700; cursor:pointer; transition:.2s; text-transform:uppercase; letter-spacing:.5px; white-space: nowrap; }
-.chip.active { background: var(--yellow); border-color: var(--yellow); color:#222; }
-.study-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: 16px; }
-@media (min-width: 600px) { .study-grid { grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 22px; } }
-.card { background: var(--panel); border-radius: var(--r-md); padding: 14px; border: 1px solid rgba(255,255,255,.06); transition: .3s; animation: rise .5s both; }
-.card img { width:100%; height:140px; object-fit:contain; background: var(--deep); border-radius: var(--r-sm); margin-bottom:10px; }
-@media (min-width: 600px) { .card img { height: 190px; } }
-.card h3 { font-family: var(--font-head); color: var(--white); font-size: 14px; text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px; min-height: 34px; line-height: 1.2; }
-.badge { display:inline-block; padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: 800; letter-spacing:.5px; text-transform:uppercase; margin-bottom:6px; }
-.b-Легкий { background: rgba(76,175,80,.18); color:#8ce99a; }
-.b-Средне-легкий { background: rgba(94,186,255,.16); color:#8fd0ff; }
-.b-Средний { background: rgba(255,215,0,.15); color:#ffe066; }
-.b-Средне-крепкий { background: rgba(255,140,66,.16); color:#ffb27a; }
-.b-Крепкий { background: rgba(227,6,19,.18); color:#ff8b94; }
-.b-Варьируется { background: rgba(186,104,255,.16); color:#d0a6ff; }
-.card p { font-size: 12px; color: var(--gray); margin-top:4px; }
-.card p b { color: var(--white); font-weight:600; }
+/* ===== Кнопки ===== */
+.btn{min-height:52px;padding:15px 34px;border:none;border-radius:10px;cursor:pointer;font-family:var(--font-logo);
+ font-size:16px;letter-spacing:1.5px;text-transform:uppercase;transition:.25s;color:#fff;background:var(--red);
+ box-shadow:0 10px 26px rgba(229,26,46,.35)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(229,26,46,.5)}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.25);box-shadow:none;color:#ddd}
+.btn.ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+.btnrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 
-#confetti { position: fixed; inset:0; pointer-events:none; z-index: 99; overflow:hidden; }
-.cf { position:absolute; top:-16px; width:10px; height:14px; border-radius:3px; animation: fall linear forwards; }
-@keyframes fall { to { transform: translateY(108vh) rotate(760deg); } }
+/* ===== Итоги ===== */
+.summary,.result{background:linear-gradient(160deg,#1e1e1e,#161616);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:28px 24px;text-align:center;animation:fadeUp .5s both}
+.result img{width:220px;max-width:70%;margin-bottom:14px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6));animation:dpIn .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes dpIn{from{transform:scale(.4) rotate(-12deg);opacity:0}}
+.result .pct{font-family:var(--font-logo);font-size:56px;line-height:1}
+.pct.good{color:#4caf50}.pct.bad{color:var(--red)}
+.result h2{font-family:var(--font-logo);font-size:26px;margin:8px 0;text-transform:uppercase;letter-spacing:1px}
+.result p{color:#b5b5b5;margin:6px 0 4px;font-size:14px}
 
-.hidden { display:none !important; }
+/* ===== Дэдпул-тост (теперь медленнее и дольше) ===== */
+#dpToast{position:fixed;right:0;top:50%;transform:translate(125%,-50%);z-index:90;display:flex;align-items:center;gap:12px;
+ padding:14px 20px 14px 14px;background:rgba(20,20,20,.95);border:2px solid var(--red);border-right:none;
+ border-radius:18px 0 0 18px;transition:transform .65s cubic-bezier(.2,1.25,.35,1);max-width:78vw}
+#dpToast.show{transform:translate(0,-50%)}
+#dpToast.hide{transform:translate(125%,-50%)}
+#dpToast img{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+#dpToast .ph{font-size:14px;font-weight:800;line-height:1.4;letter-spacing:.3px}
+
+/* ===== Инфо ===== */
+.info-select{min-height:60vh;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}
+.bigcard{width:min(340px,88vw);min-height:230px;border-radius:18px;padding:30px 26px;cursor:pointer;transition:.3s;
+ border:1px solid rgba(255,255,255,.12);background:linear-gradient(165deg,#1e1e1e,#141414);position:relative;overflow:hidden}
+.bigcard:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 22px 50px rgba(0,0,0,.6)}
+.bigcard:active{transform:scale(.97)}
+.bigcard .ico{font-size:44px;display:block;margin-bottom:14px}
+.bigcard h3{font-family:var(--font-logo);font-size:30px;letter-spacing:1px;text-transform:uppercase}
+.bigcard p{color:#a5a5a5;font-size:13px;margin-top:8px}
+.bigcard.pods{border-top:5px solid var(--steel)}
+.bigcard.tob{border-top:5px solid #c96a2a}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 22px;align-items:center}
+.chip{min-height:40px;padding:9px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.15);background:var(--panel);
+ color:#9a9a9a;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;transition:.2s}
+.chip:hover{color:#fff;border-color:var(--yellow)}
+.chip.active{background:var(--red);border-color:var(--red);color:#fff;animation:pop .4s}
+.backbtn{margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;transition:.3s;animation:fadeUp .5s both}
+.card:hover{transform:translateY(-7px);border-color:rgba(229,26,46,.5);box-shadow:0 16px 36px rgba(0,0,0,.5)}
+.card img{width:100%;height:170px;object-fit:contain;background:var(--deep);border-radius:10px;margin-bottom:12px}
+.card h3{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;min-height:36px}
+.card .badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;margin-bottom:8px}
+.card p{font-size:12px;color:#a8a8a8;margin-top:4px;line-height:1.45}
+.card p b{color:#fff}
+.b-Легкий{background:rgba(76,175,80,.18);color:#8ce99a}
+.b-Средне-легкий{background:rgba(94,186,255,.16);color:#8fd0ff}
+.b-Средний{background:rgba(255,215,0,.15);color:#ffe066}
+.b-Средне-крепкий{background:rgba(255,140,66,.16);color:#ffb27a}
+.b-Крепкий{background:rgba(229,26,46,.2);color:#ff8b94}
+.b-Варьируется{background:rgba(186,104,255,.16);color:#d0a6ff}
+.b-brand{background:rgba(138,146,153,.18);color:#c9d1d6}
+
+/* ===== Футер прижат к низу ===== */
+footer{position:relative;z-index:5;margin-top:auto;border-top:2px solid var(--red);background:rgba(10,10,10,.92);
+ padding:22px 18px calc(22px + env(safe-area-inset-bottom));
+ display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;color:#8a8a8a;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+footer a{color:#bbb;text-decoration:none;font-weight:800}
+footer a:hover{color:var(--red)}
+.hidden{display:none!important}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden}
+.cf{position:absolute;top:-16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(760deg)}}
 </style>
 </head>
-<body>
+<body class="theme-home">
 
-<div class="shape sh-ring"></div>
-<div class="shape sh-ring2"></div>
-<div class="shape sh-ball"></div>
-<div class="shape sh-ball2"></div>
-<div class="shape sh-tri1"></div>
-<div class="shape sh-tri2"></div>
-<div class="shape sh-tri3"></div>
-<div class="shape sh-dots"></div>
+<div class="ysh a"></div><div class="ysh b"></div><div class="ysh c"></div>
+<div class="smoke"><i></i><i></i><i></i></div>
+<div class="techfx"></div>
 <div id="confetti"></div>
 
+<div id="dpToast"><img id="dpImg" src="" alt=""><div class="ph" id="dpPhrase"></div></div>
+
 <header>
-  <div class="logo">Dymshop • Quiz</div>
-  <div class="hdr-right">
-    <button class="icon-btn" id="soundBtn" title="Звук">🔊</button>
-    <div class="tabs">
-      <button class="tab active" onclick="showTab('quiz', this)">Квиз</button>
-      <button class="tab" onclick="showTab('study', this)">База</button>
-    </div>
-  </div>
+  <img class="logoimg" src="logo.png" alt="DYMSHOP" onerror="this.style.display='none';document.getElementById('logotext').style.display='block'">
+  <div class="logotext" id="logotext">DYMSHOP <b>PENZA</b></div>
+  <nav>
+    <button class="navbtn active" onclick="go('home',this)">Главная</button>
+    <button class="navbtn" onclick="startQuiz('pods',this)">⚡ Под-системы</button>
+    <button class="navbtn" onclick="startQuiz('tobacco',this)">🌿 Табаки</button>
+    <button class="navbtn" onclick="go('info',this)">📚 Инфо</button>
+  </nav>
+  <a class="hbtn" href="https://m.vk.ru/dym_penza#section=main" target="_blank" title="ВКонтакте">VK</a>
+  <a class="hbtn" href="https://t.me/dymshop58" target="_blank" title="Telegram">TG</a>
+  <button class="hbtn" id="soundBtn" title="Звук">🔊</button>
 </header>
 
-<div class="container">
-  <div id="quiz">
-    <div class="hud">
-      <div class="hud-item">Счёт <b id="score">0</b>/<b id="total">0</b></div>
-      <div class="hud-item">Серия <b class="red" id="streak">0</b> 🔥</div>
-      <div class="dots" id="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<main>
+  <!-- ГЛАВНАЯ -->
+  <section class="view on" id="view-home">
+    <div class="hero">
+      <h1>DYMSHOP<br><span class="penza">PENZA</span></h1>
+      <p>Федеральная сеть кальянных и vape магазинов</p>
     </div>
-    <div class="photo-wrap"><div class="photo-box"><img id="photo" src="" alt="табак"></div></div>
-    <div id="questions"></div>
-  </div>
+    <div class="home-cards">
+      <div class="hcard pods" onclick="startQuiz('pods',null)"><span class="ico">🔋</span><h3>Квиз: Под-системы</h3><p>Мощность, аккумуляторы, сопротивление и картриджи. Техно-режим для профи.</p></div>
+      <div class="hcard tob" onclick="startQuiz('tobacco',null)"><span class="ico">🌿</span><h3>Квиз: Табаки</h3><p>Название, крепость и лист. Дымной режим для вкусовых.</p></div>
+      <div class="hcard info" onclick="go('info',null)"><span class="ico">📚</span><h3>База знаний</h3><p>Каталог под-систем и табаков с фильтрами по брендам и крепости.</p></div>
+    </div>
+    <div class="socials">
+      <a class="soc vk" href="https://m.vk.ru/dym_penza#section=main" target="_blank">Группа ВКонтакте</a>
+      <a class="soc tg" href="https://t.me/dymshop58" target="_blank">Telegram-канал</a>
+    </div>
+  </section>
 
-  <div id="study" class="hidden">
-    <div class="study-tools">
-      <input class="search" id="search" placeholder="Поиск..." oninput="renderStudy()">
-      <div class="chips-wrap" id="chips"></div>
+  <!-- КВИЗ -->
+  <section class="view" id="view-quiz">
+    <div class="qhead">
+      <div class="qtitle" id="qTitle"></div>
+      <div class="hud">
+        <div class="hud-item">Точность <b id="hPct">—</b></div>
+        <div class="hud-item">Верно <b id="hScore">0</b>/<b id="hTotal">0</b></div>
+        <div class="hud-item">Серия <b class="red" id="hStreak">0</b>🔥</div>
+      </div>
     </div>
-    <div class="study-grid" id="studyGrid"></div>
-  </div>
-</div>
+    <div class="pbar"><div class="pfill" id="pfill"></div></div>
+    <div id="quizBody">
+      <div class="photowrap"><div class="photobox"><img id="qPhoto" src="" alt=""></div></div>
+      <div id="qSteps"></div>
+    </div>
+    <div id="quizResult" class="hidden"></div>
+  </section>
+
+  <!-- ИНФО -->
+  <section class="view" id="view-info">
+    <div id="infoSelect" class="info-select">
+      <div class="bigcard pods" onclick="openCat('pods')"><span class="ico">🔋</span><h3>Под-системы</h3><p>Устройства, мощность, аккумуляторы и совместимые испарители</p></div>
+      <div class="bigcard tob" onclick="openCat('tobacco')"><span class="ico">🌿</span><h3>Табаки</h3><p>Крепость, бленды и типы листа по всем позициям магазина</p></div>
+    </div>
+    <div id="infoList" class="hidden">
+      <button class="btn ghost backbtn" onclick="infoHome()">← Все категории</button>
+      <div class="filters" id="infoFilters"></div>
+      <div class="grid" id="infoGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© DYMSHOP PENZA</span>
+  <a href="https://m.vk.ru/dym_penza#section=main" target="_blank">VK</a>
+  <a href="https://t.me/dymshop58" target="_blank">TG</a>
+</footer>
 
 <script>
-/* ============ БАЗА: 53 табака (ИСПРАВЛЕНО: Наш Блис = Легкий, имена файлов кириллицей) ============ */
-const T = [
-  // ЛЁГКИЕ
-  {n:"Burn", p:"burn", s:"Легкий", l:["Вирджиния"]},
-  {n:"Starline", p:"старлайн", s:"Легкий", l:["Вирджиния"]},
-  {n:"Element Воздух", p:"элемент воздух", s:"Легкий", l:["Вирджиния"]},
-  {n:"Serbetli", p:"щербет", s:"Легкий", l:["Вирджиния"]},
-  {n:"Сарма 360 Лайт", p:"сарма 360 лайт", s:"Легкий", l:["Вирджиния"]},
-  {n:"Brusko Zero", p:"бруско зеро", s:"Легкий", l:["Растительные волокна"]},
-  {n:"Brusko Medium", p:"бруско медиум", s:"Легкий", l:["Растительные волокна"]},
-  {n:"Джем", p:"джем", s:"Легкий", l:["Растительные волокна","Берли"]},
-  {n:"Sebero Classic", p:"себера классик", s:"Легкий", l:["Берли"]},
-  {n:"Sebero Arctic Mix", p:"себера арктик микс", s:"Легкий", l:["Берли"]},
-  {n:"Sebero 20/40", p:"себера 20,40гр", s:"Легкий", l:["Берли"]},
-  {n:"Наш Блис", p:"наш блис", s:"Легкий", l:["Вирджиния"]}, // ИСПРАВЛЕНО
-  
-  // СРЕДНЕ-ЛЁГКИЕ
-  {n:"Darkside Shot", p:"дарксайд шот", s:"Средне-легкий", l:["Берли"]},
-  {n:"Benger", p:"бенгер", s:"Средне-легкий", l:["Берли"]},
-  {n:"HIT", p:"хит", s:"Средне-легкий", l:["Берли"]},
-  {n:"Musthave", p:"мастхев", s:"Средне-легкий", l:["Берли"]},
-  {n:"Duft", p:"дафт", s:"Средне-легкий", l:["Вирджиния","Берли"]},
-  {n:"Морфеус", p:"морфиус", s:"Средне-легкий", l:["Берли"]},
-  
-  // СРЕДНИЕ
-  {n:"Deus Perfume", p:"деос парфюм", s:"Средний", l:["Сигарный лист"]},
-  {n:"Dogma Mix", p:"догма(парфюм, лимитка, андрогигант, рубен дарион)", s:"Средний", l:["Сигарный лист"]},
-  {n:"Nash Сигарный", p:"наш сигар", s:"Средний", l:["Сигарный лист"]},
-  {n:"Нуар", p:"нуар", s:"Средний", l:["Берли"]},
-  {n:"Душа Mono", p:"душа моно", s:"Средний", l:["Берли"]},
-  {n:"Душа Грехов", p:"грехи", s:"Средний", l:["Берли"]},
-  {n:"Душа Добродетелей", p:"благодетель", s:"Средний", l:["Берли"]},
-  {n:"Sebero Гид", p:"себера гид", s:"Средний", l:["Берли"]},
-  {n:"Deus", p:"дэус", s:"Средний", l:["Берли"]}, // Имя файла дэус
-  {n:"Blackburn", p:"блэк бёрн", s:"Средний", l:["Берли"]},
-  {n:"Element Вода", p:"элемент вода", s:"Средний", l:["Берли"]},
-  {n:"Muassel 4/10", p:"муасель 4 из 10", s:"Средний", l:["Вирджиния"]}, // муасель
-  {n:"Сарма", p:"сарма", s:"Средний", l:["Вирджиния","Берли"]},
-  {n:"Nash White", p:"наш вайт", s:"Средний", l:["Вирджиния","Берли"]},
-  {n:"Хулиган", p:"хулиган", s:"Средний", l:["Вирджиния","Берли","Сигарный лист"]},
-  {n:"Darkside Core", p:"кор", s:"Средний", l:["Вирджиния","Берли"]},
-  {n:"Darkside Xperience", p:"экспириенс", s:"Средний", l:["Вирджиния","Берли"]},
-  
-  // СРЕДНЕ-КРЕПКИЕ
-  {n:"Кракен", p:"кракен", s:"Средне-крепкий", l:["Сигарный лист"]},
-  {n:"Bonche 20", p:"бонче 20 гр", s:"Средне-крепкий", l:["Сигарный лист"]},
-  {n:"Muassel 6/10", p:"муасель 6 из 10", s:"Средне-крепкий", l:["Берли","Сигарный лист"]}, // муасель
-  {n:"Element Земля", p:"элемент земля", s:"Средне-крепкий", l:["Вирджиния","Берли"]},
-  {n:"Trofimoff's Cigarro", p:"трофимов сигар", s:"Средне-крепкий", l:["Берли"]},
-  {n:"Trofimoff's Burley", p:"трофимов берли", s:"Средне-крепкий", l:["Берли"]},
-  
-  // КРЕПКИЕ
-  {n:"Пино Нуар", p:"пино нуар", s:"Крепкий", l:["Сигарный лист"]},
-  {n:"Bonche 30", p:"бонче 30 гр", s:"Крепкий", l:["Сигарный лист"]},
-  {n:"Muassel 8/10", p:"муасель 8 из 10", s:"Крепкий", l:["Сигарный лист"]}, // муасель
-  {n:"Overdose", p:"овердоз", s:"Крепкий", l:["Берли"]},
-  {n:"Darkside Sabotage", p:"саботаж", s:"Крепкий", l:["Вирджиния","Берли"]},
-  {n:"Trofimoff No Aroma", p:"трофимов ноу арома", s:"Крепкий", l:["Берли"]},
-  {n:"Trofimoff's Terror", p:"трофимов террор", s:"Крепкий", l:["Берли"]},
-  {n:"Хулиган Hard", p:"хулиган хард", s:"Крепкий", l:["Вирджиния","Берли","Сигарный лист"]},
-  {n:"Сарма 360 Хард", p:"сарма 360 хард", s:"Крепкий", l:["Берли"]},
-  {n:"Sebero Black", p:"себера блэк", s:"Крепкий", l:["Берли","Сигарный лист"]},
-  
-  // ВАРЬИРУЕТСЯ
-  {n:"Dogma Моносорт", p:"дгм моно", s:"Варьируется", l:["Сигарный лист"]},
-  {n:"Satyr", p:"сатир", s:"Варьируется", l:["Берли"]}
+/* ================= ДАННЫЕ: ТАБАКИ (53) ================= */
+const TOB=[
+{n:"Burn",p:"burn",s:"Легкий",l:["Вирджиния"]},
+{n:"Starline",p:"старлайн",s:"Легкий",l:["Вирджиния"]},
+{n:"Element Воздух",p:"элемент воздух",s:"Легкий",l:["Вирджиния"]},
+{n:"Serbetli",p:"щербет",s:"Легкий",l:["Вирджиния"]},
+{n:"Сарма 360 Лайт",p:"сарма 360 лайт",s:"Легкий",l:["Вирджиния"]},
+{n:"Brusko Zero",p:"бруско зеро",s:"Легкий",l:["Растительные волокна"]},
+{n:"Brusko Medium",p:"бруско медиум",s:"Легкий",l:["Растительные волокна"]},
+{n:"Джем",p:"джем",s:"Легкий",l:["Растительные волокна","Берли"]},
+{n:"Sebero Classic",p:"себера классик",s:"Легкий",l:["Берли"]},
+{n:"Sebero Arctic Mix",p:"себера арктик микс",s:"Легкий",l:["Берли"]},
+{n:"Sebero 20/40",p:"себера 20,40гр",s:"Легкий",l:["Берли"]},
+{n:"Наш Блис",p:"наш блис",s:"Легкий",l:["Вирджиния"]},
+{n:"Darkside Shot",p:"дарксайд шот",s:"Средне-легкий",l:["Берли"]},
+{n:"Benger",p:"бенгер",s:"Средне-легкий",l:["Берли"]},
+{n:"HIT",p:"хит",s:"Средне-легкий",l:["Берли"]},
+{n:"Musthave",p:"мастхев",s:"Средне-легкий",l:["Берли"]},
+{n:"Duft",p:"дафт",s:"Средне-легкий",l:["Вирджиния","Берли"]},
+{n:"Морфеус",p:"морфиус",s:"Средне-легкий",l:["Берли"]},
+{n:"Deus Perfume",p:"деос парфюм",s:"Средний",l:["Сигарный лист"]},
+{n:"Dogma Mix",p:"догма(парфюм, лимитка, андрогигант, рубен дарион)",s:"Средний",l:["Сигарный лист"]},
+{n:"Nash Сигарный",p:"наш сигар",s:"Средний",l:["Сигарный лист"]},
+{n:"Нуар",p:"нуар",s:"Средний",l:["Берли"]},
+{n:"Душа Mono",p:"душа моно",s:"Средний",l:["Берли"]},
+{n:"Душа Смесь Грехов",p:"грехи",s:"Средний",l:["Берли"]},
+{n:"Душа Смесь Добродетелей",p:"благодетель",s:"Средний",l:["Берли"]},
+{n:"Sebero Гид",p:"себера гид",s:"Средний",l:["Берли"]},
+{n:"Deus",p:"дэус",s:"Средний",l:["Берли"]},
+{n:"Blackburn",p:"блэк бёрн",s:"Средний",l:["Берли"]},
+{n:"Element Вода",p:"элемент вода",s:"Средний",l:["Берли"]},
+{n:"Muassel 4/10",p:"муасель 4 из 10",s:"Средний",l:["Вирджиния"]},
+{n:"Muassel 6/10",p:"муасель 6 из 10",s:"Средний",l:["Берли","Сигарный лист"]},
+{n:"Сарма",p:"сарма",s:"Средний",l:["Вирджиния","Берли"]},
+{n:"Nash White",p:"наш вайт",s:"Средний",l:["Вирджиния","Берли"]},
+{n:"Хулиган",p:"хулиган",s:"Средний",l:["Вирджиния","Берли","Сигарный лист"]},
+{n:"Darkside Core",p:"кор",s:"Средний",l:["Вирджиния","Берли"]},
+{n:"Darkside Xperience",p:"экспириенс",s:"Средний",l:["Вирджиния","Берли"]},
+{n:"Кракен",p:"кракен",s:"Средне-крепкий",l:["Сигарный лист"]},
+{n:"Bonche 20",p:"бонче 20 гр",s:"Средне-крепкий",l:["Сигарный лист"]},
+{n:"Element Земля",p:"элемент земля",s:"Средне-крепкий",l:["Вирджиния","Берли"]},
+{n:"Trofimoff's Cigarro",p:"трофимов сигар",s:"Средне-крепкий",l:["Берли"]},
+{n:"Trofimoff's Burley",p:"трофимов берли",s:"Средне-крепкий",l:["Берли"]},
+{n:"Пино Нуар",p:"пино нуар",s:"Крепкий",l:["Сигарный лист"]},
+{n:"Bonche 30",p:"бонче 30 гр",s:"Крепкий",l:["Сигарный лист"]},
+{n:"Muassel 8/10",p:"муасель 8 из 10",s:"Крепкий",l:["Сигарный лист"]},
+{n:"Overdose",p:"овердоз",s:"Крепкий",l:["Берли"]},
+{n:"Darkside Sabotage",p:"саботаж",s:"Крепкий",l:["Вирджиния","Берли"]},
+{n:"Trofimoff No Aroma",p:"трофимов ноу арома",s:"Крепкий",l:["Берли"]},
+{n:"Trofimoff's Terror",p:"трофимов террор",s:"Крепкий",l:["Берли"]},
+{n:"Хулиган Hard",p:"хулиган хард",s:"Крепкий",l:["Вирджиния","Берли","Сигарный лист"]},
+{n:"Сарма 360 Хард",p:"сарма 360 хард",s:"Крепкий",l:["Берли"]},
+{n:"Sebero Black",p:"себера блэк",s:"Крепкий",l:["Берли","Сигарный лист"]},
+{n:"Dogma Моносорт",p:"дгм моно",s:"Варьируется",l:["Сигарный лист"]},
+{n:"Satyr",p:"сатир",s:"Варьируется",l:["Берли"]}
+];
+/* ================= ДАННЫЕ: ПОД-СИСТЕМЫ (23) ================= */
+const PODS=[
+{n:"Brusko Minican Twin System",b:"Brusko",p:"бруско твин систем",bat:"2600 мАч",pow:"до 30 Вт",res:"0.8–1.2 Ом",coil:"бруско миникан",d:"Картриджи Brusko Minican / Minican 3–5; испаритель Minican 3 AF Mesh Coil"},
+{n:"Brusko Aspire Flexus Blok",b:"Brusko",p:"бруско флексус блок",bat:"1200 мАч",pow:"12–18 Вт",res:"0.6–1.0 Ом",coil:"бруско флекс",d:"Испарители Aspire AF Mesh / Brusko Flexus AF Mesh (0.6 / 1.0 Ом)"},
+{n:"Brusko Aspire Flexus Stik",b:"Brusko",p:"бруско флексус стик",bat:"1200 мАч",pow:"12–18 Вт",res:"0.6–1.0 Ом",coil:"бруско флекс",d:"Испарители Aspire AF Mesh / Brusko Flexus AF Mesh (0.6 / 1.0 Ом)"},
+{n:"Brusko Minican Flick",b:"Brusko",p:"бруско флик",bat:"650 мАч",pow:"до 14 Вт",res:"0.8–1.2 Ом",coil:"бруско миникан",d:"Картриджи линейки Brusko Minican; испаритель Minican 3 AF Mesh Coil"},
+{n:"GeekVape Aegis Boost 3",b:"GeekVape",p:"буст 3",bat:"3000 мАч",pow:"5–60 Вт",res:"0.2–1.2 Ом",coil:"серия б",d:"Испарители GeekVape B Series Coil (B0.2–B1.2)"},
+{n:"GeekVape B100",b:"GeekVape",p:"буст 100",bat:"Съёмный (18650/21700)",pow:"5–100 Вт",res:"0.15–0.5 Ом",coil:"серия п",d:"Испарители GeekVape P Series Coil (0.15–0.5 Ом)"},
+{n:"Smoant Knight 80",b:"Smoant",p:"кнайт 80",bat:"Съёмный (18650)",pow:"1–80 Вт",res:"0.2–0.6 Ом",coil:"кнайт 80",d:"Испарители Smoant K-Series (K-1, K-2, K-3)"},
+{n:"Smoant Levin PK",b:"Smoant",p:"левин пк",bat:"1000 мАч",pow:"до 25 Вт",res:"0.6–1.0 Ом",coil:"левин",d:"Картриджи Smoant Levin / Levin Pro (0.6 / 0.8 / 1.0 Ом)"},
+{n:"Smoant Pasito 2",b:"Smoant",p:"пасито 2",bat:"2500 мАч",pow:"1–80 Вт",res:"0.15–0.6 Ом",coil:"пасито 2 и 3",d:"Испарители Smoant K-Series (K-1…K-5)"},
+{n:"Smoant Pasito 3",b:"Smoant",p:"пасито 3",bat:"2800 мАч",pow:"5–100 Вт",res:"0.15–0.6 Ом",coil:"пасито 2 и 3",d:"Испарители Smoant K-Series (K-1…K-5)"},
+{n:"GeekVape Aegis Hero 5",b:"GeekVape",p:"хиро 5",bat:"2000 мАч",pow:"5–50 Вт",res:"0.2–1.2 Ом",coil:"серия б",d:"Испарители GeekVape B Series Coil"},
+{n:"GeekVape Aegis H45 Classic",b:"GeekVape",p:"хиро х45 классик",bat:"1400 мАч",pow:"5–45 Вт",res:"0.2–1.2 Ом",coil:"серия б",d:"Испарители GeekVape B Series Coil"},
+{n:"GeekVape Aegis H45",b:"GeekVape",p:"хиро х45",bat:"1400 мАч",pow:"5–45 Вт",res:"0.2–1.2 Ом",coil:"серия б",d:"Испарители GeekVape B Series Coil"},
+{n:"Vaporesso XROS 3 Nano",b:"Vaporesso",p:"хрос 3 нано",bat:"1000 мАч",pow:"11–21 Вт",res:"0.6–1.2 Ом",coil:"хросы",d:"Картриджи Vaporesso XROS Series Pod (0.6–1.2 Ом)"},
+{n:"Vaporesso XROS 4 Mini",b:"Vaporesso",p:"хрос 4 мини",bat:"1000 мАч",pow:"до 30 Вт",res:"0.4–1.2 Ом",coil:"хросы",d:"Картриджи Vaporesso XROS Series Pod (0.4–1.2 Ом, Corex 2.0)"},
+{n:"Vaporesso XROS 4",b:"Vaporesso",p:"хрос 4",bat:"1000 мАч",pow:"до 30 Вт",res:"0.4–1.2 Ом",coil:"хросы",d:"Картриджи Vaporesso XROS Series Pod (0.4–1.2 Ом)"},
+{n:"Vaporesso XROS 5 Mini",b:"Vaporesso",p:"хрос 5 мини",bat:"1500 мАч",pow:"до 30 Вт",res:"0.4–1.2 Ом",coil:"хросы",d:"Картриджи Vaporesso XROS Series Pod"},
+{n:"Vaporesso XROS 5",b:"Vaporesso",p:"хрос 5",bat:"1500 мАч",pow:"до 30 Вт",res:"0.4–1.2 Ом",coil:"хросы",d:"Картриджи Vaporesso XROS Series Pod"},
+{n:"Vaporesso XROS 6 Mini",b:"Vaporesso",p:"хрос 6 мини",bat:"1600–1800 мАч",pow:"5–30 Вт",res:"0.4–1.2 Ом",coil:"хросы",d:"Картриджи Vaporesso XROS Series Pod"},
+{n:"Vaporesso XROS 6",b:"Vaporesso",p:"хрос 6",bat:"1600–1800 мАч",pow:"5–30 Вт",res:"0.4–1.2 Ом",coil:"хросы",d:"Картриджи Vaporesso XROS Series Pod"},
+{n:"Vaporesso XROS Mini",b:"Vaporesso",p:"хрос мини",bat:"1000 мАч",pow:"11–16 Вт",res:"0.6–1.2 Ом",coil:"хрос мини",d:"Картриджи Vaporesso XROS Series Pod (0.6–1.2 Ом; кроме 0.4 Ом)"},
+{n:"Vaporesso XROS Pro 2",b:"Vaporesso",p:"хрос про 2",bat:"2000 мАч",pow:"до 30 Вт",res:"0.4–1.2 Ом",coil:"хросы",d:"Картриджи Vaporesso XROS Series Pod (0.4–1.2 Ом)"},
+{n:"Voopoo Vmate i3",b:"Voopoo",p:"вимейт ай3",bat:"1500 мАч",pow:"до 30 Вт",res:"0.4–1.0 Ом",coil:"вупу",d:"Картриджи Voopoo Vmate Top Fill / Vmate V2 (0.4 / 0.7 / 1.0 Ом)"}
 ];
 
-const STRENGTHS = ["Легкий","Средне-легкий","Средний","Средне-крепкий","Крепкий","Варьируется"];
-const LEAF_ORDER = ["Вирджиния","Берли","Сигарный лист","Растительные волокна"];
-const combo = t => [...t.l].sort((a,b)=>LEAF_ORDER.indexOf(a)-LEAF_ORDER.indexOf(b)).join(" + ");
-const LEAF_COMBOS = [...new Set(T.map(combo))];
-const EXT = ["jpg","jpeg","png","webp"];
+/* ================= КОНСТАНТЫ ================= */
+const STR=["Легкий","Средне-легкий","Средний","Средне-крепкий","Крепкий","Варьируется"];
+const LORD=["Вирджиния","Берли","Сигарный лист","Растительные волокна"];
+const combo=t=>[...t.l].sort((a,b)=>LORD.indexOf(a)-LORD.indexOf(b)).join(" + ");
+const LCOMBOS=[...new Set(TOB.map(combo))];
+const BATS=[...new Set(PODS.map(p=>p.bat))];
+const POWS=[...new Set(PODS.map(p=>p.pow))];
+const RESS=[...new Set(PODS.map(p=>p.res))];
+const COILS=[...new Set(PODS.map(p=>p.coil))];
+const BRANDS=[...new Set(PODS.map(p=>p.b))];
+const EXT=["jpg","jpeg","png","webp"];
+/* Дэдпул: папка deadpool рядом с index.html */
+const DP_LIKE="deadpool/добрый.png", DP_SER="deadpool/злой.png";
+const PH_OK=["Да! Именно так!","Бинго, детка!","Максим одобряет!","Остро, как катана!","В яблочко!","Красава!"];
+const PH_NO=["Ай. Почти.","Не-а. Запомни!","Провал. Но я тебя люблю.","Смотри на ответ. И запомни.","У меня глаза болят от этого."];
+const RES_BAD=["Ладно… сделаем вид, что этого не было.","Клиент такое не простит. Ещё раз!","Даже моя бабушка знает подики лучше.","Больше похожего на правду я не видел."];
+const RES_GOOD=["Ого! Да ты реально в теме!","Неплохо! Почти идеально!","Магистр дыма! Респект!","Максим гордится тобой!"];
 
-let cur=null, step=0, score=0, total=0, streak=0, lastIdx=-1, roundOk=0;
-let soundOn = true, AC = null;
-
-function ac(){ if(!AC) AC = new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); return AC; }
-function tone(f, dur, type='sine', vol=.12, when=0){
-  if(!soundOn) return;
-  const c = ac(), o = c.createOscillator(), g = c.createGain();
-  o.type = type; o.frequency.value = f;
-  g.gain.setValueAtTime(0, c.currentTime+when);
-  g.gain.linearRampToValueAtTime(vol, c.currentTime+when+.01);
-  g.gain.exponentialRampToValueAtTime(.0001, c.currentTime+when+dur);
-  o.connect(g); g.connect(c.destination);
-  o.start(c.currentTime+when); o.stop(c.currentTime+when+dur+.05);
+/* ================= ЗВУК: только синтез, без файлов ================= */
+let muted=localStorage.getItem("dym_muted")==="1", AC=null;
+function playSound(ev){
+  if(muted)return;
+  try{
+    if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended")AC.resume();
+    const t=(f,d,ty,v,w)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty||"sine";o.frequency.value=f;
+      g.gain.setValueAtTime(0,AC.currentTime+(w||0));g.gain.linearRampToValueAtTime(v||.1,AC.currentTime+(w||0)+.01);
+      g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+(w||0)+d);o.connect(g);g.connect(AC.destination);
+      o.start(AC.currentTime+(w||0));o.stop(AC.currentTime+(w||0)+d+.05);};
+    if(ev==="correct"){t(660,.14);t(880,.2,"sine",.1,.12);}
+    else if(ev==="wrong"){t(180,.28,"sawtooth",.08);t(120,.3,"sawtooth",.06,.1);}
+    else if(ev==="round"){[523,659,784,1046].forEach((f,i)=>t(f,.2,"sine",.1,i*.1));}
+    else if(ev==="swipe"){t(440,.1,"triangle",.07);}
+    else t(520,.08,"triangle",.06);
+  }catch(e){}
 }
-const sClick   = () => tone(520,.07,'triangle',.07);
-const sCorrect = () => { tone(660,.12,'sine',.14); tone(880,.16,'sine',.12,.1); };
-const sWrong   = () => { tone(180,.22,'sawtooth',.09); tone(120,.25,'sawtooth',.07,.08); };
-const sRound   = ok => { if(ok===3){ [523,659,784,1046].forEach((f,i)=>tone(f,.18,'sine',.12,i*.09)); } else if(ok===2){ [440,554,659].forEach((f,i)=>tone(f,.15,'sine',.1,i*.09)); } else { tone(330,.2,'triangle',.09); } };
-const sTab     = () => tone(440,.09,'triangle',.08);
-
-document.getElementById('soundBtn').onclick = e => {
-  soundOn = !soundOn;
-  e.target.textContent = soundOn ? '🔊' : '🔇';
-  if(soundOn) sClick();
+document.getElementById("soundBtn").onclick=e=>{
+  muted=!muted;localStorage.setItem("dym_muted",muted?"1":"0");
+  e.target.textContent=muted?"🔇":"🔊";if(!muted)playSound("click");
 };
+if(muted)document.getElementById("soundBtn").textContent="🔇";
 
-function setPhoto(img, base){
-  let i = 0;
-  img.onerror = () => {
-    i++;
-    if(i < EXT.length){ img.src = 'img/' + encodeURIComponent(base) + '.' + EXT[i]; }
-    else { img.onerror=null; img.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220"><rect fill="%231d1d1d" width="220" height="220" rx="18"/><text x="110" y="112" fill="%23e30613" text-anchor="middle" font-size="15" font-family="sans-serif">Нет фото</text></svg>'; }
-  };
-  img.src = 'img/' + encodeURIComponent(base) + '.' + EXT[0];
+/* ================= НАВИГАЦИЯ / ТЕМЫ ================= */
+function setTheme(t){document.body.className="theme-"+t;}
+function showView(id){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
+  document.getElementById(id).classList.add("on");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function markNav(btn){
+  document.querySelectorAll(".navbtn").forEach(b=>b.classList.remove("active"));
+  if(btn)btn.classList.add("active");
+}
+function go(view,btn){
+  playSound("swipe");markNav(btn);
+  if(view==="home"){setTheme("home");showView("view-home");}
+  if(view==="info"){setTheme("info");showView("view-info");infoHome();}
 }
 
+/* ================= ДЭДПУЛ-ТОСТ (плавно, держится ~3.2 c) ================= */
+let dpTimer=null,dpHideTimer=null;
+function dpToast(kind){
+  const box=document.getElementById("dpToast"),img=document.getElementById("dpImg"),ph=document.getElementById("dpPhrase");
+  clearTimeout(dpTimer);clearTimeout(dpHideTimer);
+  img.onerror=()=>{img.src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><text x='48' y='64' font-size='58' text-anchor='middle'>"+(kind==="like"?"👍":"😾")+"</text></svg>";};
+  img.src=kind==="like"?DP_LIKE:DP_SER;
+  ph.textContent=kind==="like"?PH_OK[Math.floor(Math.random()*PH_OK.length)]:PH_NO[Math.floor(Math.random()*PH_NO.length)];
+  box.classList.remove("hide");box.classList.add("show");
+  dpTimer=setTimeout(()=>{box.classList.remove("show");box.classList.add("hide");},3200);
+}
+
+/* ================= ФОТО ================= */
+function setPhoto(img,folder,base){
+  let i=0;
+  img.onerror=()=>{i++;
+    if(i<EXT.length)img.src=folder+"/"+encodeURIComponent(base)+"."+EXT[i];
+    else{img.onerror=null;img.src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><rect fill='%230c0c0c' width='220' height='220' rx='14'/><text x='110' y='112' fill='%23E51A2E' text-anchor='middle' font-size='15' font-family='sans-serif'>Нет фото</text></svg>";}};
+  img.src=folder+"/"+encodeURIComponent(base)+"."+EXT[0];
+}
+
+/* ================= КВИЗ-ДВИЖОК ================= */
+let qType=null,cur=null,steps=[],stepIdx=0,roundOk=0,streak=0,lastIdx={tobacco:-1,pods:-1};
+const session={tobacco:{c:0,t:0},pods:{c:0,t:0}};
+const pct=()=>{const s=session[qType];return s.t?Math.round(s.c/s.t*100):0;};
+
+function startQuiz(type,btn){
+  qType=type;playSound("swipe");markNav(btn);
+  setTheme(type==="pods"?"pods":"tobacco");
+  showView("view-quiz");
+  document.getElementById("qTitle").innerHTML=type==="pods"?"⚡ Квиз: под-системы":"🌿 Квиз: табаки";
+  document.getElementById("quizResult").classList.add("hidden");
+  document.getElementById("quizBody").classList.remove("hidden");
+  startRound();
+}
 function startRound(){
-  let idx;
-  do { idx = Math.floor(Math.random()*T.length); } while(idx === lastIdx && T.length > 1);
-  lastIdx = idx; cur = T[idx];
-  step = 0; roundOk = 0;
-  setPhoto(document.getElementById('photo'), cur.p);
-  document.getElementById('questions').innerHTML = '';
-  resetDots();
-  showStep();
+  const arr=qType==="pods"?PODS:TOB;
+  let i;do{i=Math.floor(Math.random()*arr.length);}while(i===lastIdx[qType]&&arr.length>1);
+  lastIdx[qType]=i;cur=arr[i];
+  steps=buildSteps();stepIdx=0;roundOk=0;
+  setPhoto(document.getElementById("qPhoto"),qType==="pods"?"img_pod":"img",cur.p);
+  document.getElementById("qSteps").innerHTML="";
+  document.getElementById("quizResult").classList.add("hidden");
+  document.getElementById("quizBody").classList.remove("hidden");
+  updHud();updBar();showStep();
 }
-function resetDots(){ document.querySelectorAll('#dots .dot').forEach(d => d.className = 'dot'); }
+function buildSteps(){
+  if(qType==="tobacco")return[
+    {q:"Как называется этот табак?",correct:cur.n,pool:TOB.map(t=>t.n),count:4},
+    {q:"Какая крепость?",correct:cur.s,pool:STR,count:5},
+    {q:"Какие листья используются?",correct:combo(cur),pool:LCOMBOS,count:4}
+  ];
+  return[
+    {q:"Как называется эта под-система?",correct:cur.n,pool:PODS.map(p=>p.n),count:4},
+    {q:"Аккумулятор?",correct:cur.bat,pool:BATS,count:4},
+    {q:"Мощность?",correct:cur.pow,pool:POWS,count:4},
+    {q:"Сопротивление картриджей?",correct:cur.res,pool:RESS,count:4},
+    {q:"Какие картриджи подходят?",correct:cur.coil,pool:COILS,count:3,photo:true}
+  ];
+}
+function pick(correct,pool,count){
+  const o=[correct],r=pool.filter(x=>x!==correct);
+  while(o.length<count&&r.length)o.push(r.splice(Math.floor(Math.random()*r.length),1)[0]);
+  return o.sort(()=>Math.random()-.5);
+}
 function showStep(){
-  const row = document.createElement('div');
-  row.className = 'question-row';
-  let q, opts, correct;
-  if(step === 0){ q='Как называется этот табак?'; correct=cur.n; opts=pick(correct, T.map(t=>t.n), 4); }
-  else if(step === 1){ q='Какая крепость?'; correct=cur.s; opts=pick(correct, STRENGTHS, 5); }
-  else { q='Какие листья используются?'; correct=combo(cur); opts=pick(correct, LEAF_COMBOS, 4); }
-  row.innerHTML = `<div class="question-text">${q}</div><div class="options"></div>`;
-  document.getElementById('questions').appendChild(row);
-  const box = row.querySelector('.options');
-  opts.forEach(o => {
-    const b = document.createElement('button');
-    b.className='option'; b.textContent=o;
-    b.onclick = () => answer(b, o, correct, box);
+  const st=steps[stepIdx];
+  const row=document.createElement("div");row.className="qcard";
+  row.innerHTML=`<div class="qtext">${st.q}</div><div class="opts"></div>`;
+  document.getElementById("qSteps").appendChild(row);
+  const box=row.querySelector(".opts");
+  pick(st.correct,st.pool,st.count).forEach(o=>{
+    const b=document.createElement("button");b.className="opt"+(st.photo?" imgopt":"");
+    if(st.photo){const im=document.createElement("img");setPhoto(im,"img_coil",o);b.appendChild(im);}
+    else b.textContent=o;
+    b.onclick=()=>answer(b,o,st.correct,box);
     box.appendChild(b);
   });
-  document.querySelectorAll('#dots .dot')[step].classList.add('on');
-  row.scrollIntoView({behavior:'smooth', block:'center'});
+  row.scrollIntoView({behavior:"smooth",block:"center"});
 }
-function pick(correct, pool, count){
-  const opts=[correct], rest=pool.filter(x=>x!==correct);
-  while(opts.length<count && rest.length){ opts.push(rest.splice(Math.floor(Math.random()*rest.length),1)[0]); }
-  return opts.sort(()=>Math.random()-.5);
+function answer(btn,sel,correct,box){
+  playSound("click");
+  box.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+  const s=session[qType];s.t++;
+  if(sel===correct){btn.classList.add("correct");s.c++;roundOk++;streak++;playSound("correct");dpToast("like");}
+  else{btn.classList.add("wrong");
+    box.querySelectorAll(".opt").forEach(b=>{
+      const val=b.classList.contains("imgopt")?cur.coil:b.textContent;
+      if(val===correct)b.classList.add("correct");});
+    streak=0;playSound("wrong");dpToast("serious");}
+  updHud();stepIdx++;updBar();
+  /* даём время рассмотреть реакцию Дэдпула и подсветку */
+  if(stepIdx<steps.length)setTimeout(showStep,1500);
+  else setTimeout(roundSummary,1400);
 }
-function answer(btn, sel, correct, box){
-  sClick();
-  box.querySelectorAll('.option').forEach(b=>b.disabled=true);
-  total++;
-  const dot = document.querySelectorAll('#dots .dot')[step];
-  dot.classList.remove('on');
-  if(sel === correct){ btn.classList.add('correct'); score++; streak++; roundOk++; sCorrect(); dot.classList.add('done-ok'); }
-  else {
-    btn.classList.add('wrong');
-    box.querySelectorAll('.option').forEach(b=>{ if(b.textContent===correct) b.classList.add('correct'); });
-    streak=0; sWrong(); dot.classList.add('done-bad');
-  }
-  document.getElementById('score').textContent=score;
-  document.getElementById('total').textContent=total;
-  document.getElementById('streak').textContent=streak;
-  step++;
-  if(step < 3) setTimeout(showStep, 700);
-  else setTimeout(()=>finishRound(), 800);
+function updHud(){
+  const s=session[qType];
+  document.getElementById("hScore").textContent=s.c;
+  document.getElementById("hTotal").textContent=s.t;
+  document.getElementById("hPct").textContent=s.t?pct()+"%":"—";
+  document.getElementById("hStreak").textContent=streak;
 }
-function finishRound(){
-  sRound(roundOk);
-  if(roundOk === 3) confetti();
-  const cls = roundOk===3?'perfect':(roundOk===2?'good':'bad');
-  const row = document.createElement('div');
-  row.className='round-summary';
-  row.innerHTML = `
-    <h2>${cur.n}</h2>
-    <div class="rs-line">Крепость: <b>${cur.s}</b> &nbsp;•&nbsp; Лист: <b>${combo(cur)}</b></div>
-    <div class="rs-score ${cls}">${roundOk} / 3</div>
-    <div class="rs-line">${roundOk===3?'Идеально! 🔥':(roundOk===2?'Почти! Ещё чуть-чуть':'Повтори этот табак в изучении')}</div>
-    <button class="next-tobacco" onclick="startRound()">Следующий табак →</button>`;
-  document.getElementById('questions').appendChild(row);
-  row.scrollIntoView({behavior:'smooth', block:'center'});
+function updBar(){document.getElementById("pfill").style.width=(stepIdx/steps.length*100)+"%";}
+function roundSummary(){
+  if(roundOk===steps.length){confetti();playSound("round");}
+  const row=document.createElement("div");row.className="summary";
+  row.innerHTML=`<h2 style="font-family:var(--font-logo);font-size:22px;text-transform:uppercase">${cur.n}</h2>
+   <p>Раунд: <b style="color:var(--yellow)">${roundOk} / ${steps.length}</b> &nbsp;•&nbsp; Общая точность: <b style="color:var(--yellow)">${pct()}%</b></p>
+   <div class="btnrow">
+     <button class="btn" onclick="startRound()">Дальше →</button>
+     <button class="btn ghost" onclick="finishQuiz()">Завершить</button>
+   </div>`;
+  document.getElementById("qSteps").appendChild(row);
+  row.scrollIntoView({behavior:"smooth",block:"center"});
 }
+function finishQuiz(){
+  playSound("swipe");
+  const p=pct(),good=p>50;
+  const img=good?DP_LIKE:DP_SER;
+  const phrase=good?RES_GOOD[Math.floor(Math.random()*RES_GOOD.length)]:RES_BAD[Math.floor(Math.random()*RES_BAD.length)];
+  document.getElementById("quizBody").classList.add("hidden");
+  const r=document.getElementById("quizResult");r.classList.remove("hidden");
+  r.innerHTML=`<div class="result">
+    <img src="${img}" onerror="this.style.display='none'" alt="">
+    <div class="pct ${good?"good":"bad"}">${p}%</div>
+    <h2>${good?"Отличный результат!":"Ну такое…"}</h2>
+    <p>${phrase}</p>
+    <p>Верных ответов: <b style="color:#fff">${session[qType].c}</b> из <b style="color:#fff">${session[qType].t}</b></p>
+    <div class="btnrow">
+      <button class="btn" onclick="retry()">Пройти заново</button>
+      <button class="btn ghost" onclick="go('home',document.querySelectorAll('.navbtn')[0])">На главную</button>
+    </div></div>`;
+  if(good)confetti();
+  r.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function retry(){session[qType]={c:0,t:0};streak=0;startRound();}
 
+/* ================= КОНФЕТТИ ================= */
 function confetti(){
-  const box = document.getElementById('confetti');
-  const colors = ['#e30613','#ffd700','#ffffff','#4caf50','#ff5a3c'];
-  for(let i=0;i<60;i++){
-    const c = document.createElement('div');
-    c.className='cf';
-    c.style.left = Math.random()*100 + 'vw';
-    c.style.background = colors[Math.floor(Math.random()*colors.length)];
-    c.style.animationDuration = (1 + Math.random()*1.4) + 's';
-    c.style.animationDelay = (Math.random()*.4) + 's';
-    c.style.transform = `rotate(${Math.random()*360}deg)`;
-    c.style.width = (6+Math.random()*8)+'px';
-    c.style.height = (8+Math.random()*10)+'px';
-    box.appendChild(c);
-    setTimeout(()=>c.remove(), 3200);
+  const box=document.getElementById("confetti"),cols=["#E51A2E","#F5A623","#ffffff","#4caf50"];
+  for(let i=0;i<60;i++){const c=document.createElement("div");c.className="cf";
+    c.style.left=Math.random()*100+"vw";c.style.background=cols[Math.floor(Math.random()*cols.length)];
+    c.style.width=(6+Math.random()*8)+"px";c.style.height=(8+Math.random()*10)+"px";
+    c.style.animationDuration=(1.2+Math.random()*1.6)+"s";c.style.animationDelay=(Math.random()*.5)+"s";
+    box.appendChild(c);setTimeout(()=>c.remove(),3600);}
+}
+
+/* ================= ИНФО ================= */
+let infoCat=null,infoFilter="Все";
+function infoHome(){infoCat=null;infoFilter="Все";
+  document.getElementById("infoSelect").classList.remove("hidden");
+  document.getElementById("infoList").classList.add("hidden");}
+function openCat(cat){
+  playSound("swipe");infoCat=cat;infoFilter="Все";
+  document.getElementById("infoSelect").classList.add("hidden");
+  document.getElementById("infoList").classList.remove("hidden");
+  buildFilters();renderInfo();
+}
+function buildFilters(){
+  const w=document.getElementById("infoFilters");w.innerHTML="";
+  const list=infoCat==="pods"?["Все",...BRANDS]:["Все",...STR];
+  list.forEach(f=>{
+    const c=document.createElement("button");
+    c.className="chip"+(f===infoFilter?" active":"");c.textContent=f;
+    c.onclick=()=>{infoFilter=f;playSound("click");buildFilters();renderInfo();};
+    w.appendChild(c);});
+}
+function renderInfo(){
+  const g=document.getElementById("infoGrid");g.innerHTML="";
+  if(infoCat==="pods"){
+    PODS.filter(p=>infoFilter==="Все"||p.b===infoFilter).forEach((p,i)=>{
+      const c=document.createElement("div");c.className="card";c.style.animationDelay=(i*.04)+"s";
+      c.innerHTML=`<img alt="${p.n}"><h3>${p.n}</h3>
+        <span class="badge b-brand">${p.b}</span>
+        <p><b>Мощность:</b> ${p.pow}</p>
+        <p><b>Аккумулятор:</b> ${p.bat}</p>
+        <p><b>Сопротивление:</b> ${p.res}</p>
+        <p><b>Испарители:</b> ${p.d}</p>`;
+      g.appendChild(c);setPhoto(c.querySelector("img"),"img_pod",p.p);});
+  }else{
+    TOB.filter(t=>infoFilter==="Все"||t.s===infoFilter).forEach((t,i)=>{
+      const c=document.createElement("div");c.className="card";c.style.animationDelay=(i*.03)+"s";
+      c.innerHTML=`<img alt="${t.n}"><h3>${t.n}</h3>
+        <span class="badge b-${t.s}">${t.s}</span>
+        <p><b>Лист:</b> ${combo(t)}</p>`;
+      g.appendChild(c);setPhoto(c.querySelector("img"),"img",t.p);});
   }
 }
-
-let filterStrength = 'Все';
-function buildChips(){
-  const wrap = document.getElementById('chips');
-  wrap.innerHTML = ''; 
-  ['Все', ...STRENGTHS].forEach(s => {
-    const c = document.createElement('button');
-    c.className = 'chip' + (s===filterStrength?' active':'');
-    c.textContent = s;
-    c.onclick = () => { filterStrength = s; sClick(); buildChips(); renderStudy(); };
-    wrap.appendChild(c);
-  });
-}
-function renderStudy(){
-  const q = document.getElementById('search').value.trim().toLowerCase();
-  const grid = document.getElementById('studyGrid');
-  grid.innerHTML = '';
-  T.filter(t => (filterStrength==='Все' || t.s===filterStrength) && t.n.toLowerCase().includes(q))
-   .forEach((t,i) => {
-    const card = document.createElement('div');
-    card.className='card';
-    card.style.animationDelay = (i*0.03)+'s';
-    card.innerHTML = `
-      <img data-p="${t.p}" alt="${t.n}">
-      <h3>${t.n}</h3>
-      <span class="badge b-${t.s}">${t.s}</span>
-      <p>Лист: <b>${combo(t)}</b></p>`;
-    grid.appendChild(card);
-    setPhoto(card.querySelector('img'), t.p);
-  });
-}
-
-function showTab(tab, btn){
-  sTab();
-  document.getElementById('quiz').classList.add('hidden');
-  document.getElementById('study').classList.add('hidden');
-  document.getElementById(tab).classList.remove('hidden');
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  btn.classList.add('active');
-  if(tab==='study') renderStudy();
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-
-buildChips();
-startRound();
 </script>
 </body>
 </html>
