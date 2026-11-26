@@ -160,21 +160,17 @@ body.theme-tobacco .opt{border-radius:40px}
 
 /* ===== Итоги ===== */
 .summary,.result{background:linear-gradient(160deg,#1e1e1e,#161616);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:28px 24px;text-align:center;animation:fadeUp .5s both}
-.result img{width:220px;max-width:70%;margin-bottom:14px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6));animation:dpIn .7s cubic-bezier(.2,1.4,.4,1)}
+.result .dp-result-image{display:block;width:min(220px,70%);height:220px;object-fit:contain;margin:0 auto 14px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.42));animation:dpIn .65s cubic-bezier(.2,1.2,.4,1)}
+.result .dp-result-image.dp-angry{width:min(310px,82%);height:auto;max-height:210px;aspect-ratio:1000/667;object-fit:contain}
+.summary{position:relative;overflow:hidden;animation:summaryReveal .5s ease both}
+.summary::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at 50% 0%,rgba(230,180,92,.10),transparent 65%);opacity:0;animation:summaryGlow 1.4s ease-out both}
+@keyframes summaryReveal{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes summaryGlow{20%,70%{opacity:1}100%{opacity:0}}
 @keyframes dpIn{from{transform:scale(.4) rotate(-12deg);opacity:0}}
 .result .pct{font-family:var(--font-logo);font-size:56px;line-height:1}
 .pct.good{color:#4caf50}.pct.bad{color:var(--red)}
 .result h2{font-family:var(--font-logo);font-size:26px;margin:8px 0;text-transform:uppercase;letter-spacing:1px}
 .result p{color:#b5b5b5;margin:6px 0 4px;font-size:14px}
-
-/* ===== Дэдпул-тост (теперь медленнее и дольше) ===== */
-#dpToast{position:fixed;right:0;top:50%;transform:translate(125%,-50%);z-index:90;display:flex;align-items:center;gap:12px;
- padding:14px 20px 14px 14px;background:rgba(20,20,20,.95);border:2px solid var(--red);border-right:none;
- border-radius:18px 0 0 18px;transition:transform .65s cubic-bezier(.2,1.25,.35,1);max-width:78vw}
-#dpToast.show{transform:translate(0,-50%)}
-#dpToast.hide{transform:translate(125%,-50%)}
-#dpToast img{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
-#dpToast .ph{font-size:14px;font-weight:800;line-height:1.4;letter-spacing:.3px}
 
 /* ===== Инфо ===== */
 .info-select{min-height:60vh;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}
@@ -216,9 +212,104 @@ footer{position:relative;z-index:5;margin-top:auto;border-top:2px solid var(--re
 footer a{color:#bbb;text-decoration:none;font-weight:800}
 footer a:hover{color:var(--red)}
 .hidden{display:none!important}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden}
-.cf{position:absolute;top:-16px;border-radius:3px;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(108vh) rotate(760deg)}}
+#confetti{display:none}
+
+/* ===== Минималистичное обновление интерфейса ===== */
+:root{--font-logo:var(--font-body);--bg:#101114;--panel:#191a1f;--panel2:#22242b;--deep:#14151a;--yellow:#e6b45c;--red:#e34b58;--steel:#8d98a8}
+body::before{opacity:.22;background:radial-gradient(ellipse at 12% 0%,rgba(227,75,88,.10),transparent 42%),radial-gradient(ellipse at 90% 100%,rgba(141,152,168,.08),transparent 40%)}
+body::after{opacity:.025}
+header{border-bottom:1px solid rgba(227,75,88,.55)}
+.navbtn{border-radius:12px;letter-spacing:.3px;text-transform:none;font-weight:700}
+.navbtn.active{box-shadow:0 5px 18px rgba(227,75,88,.18)}
+.hero h1{font-weight:900;letter-spacing:-2px}
+.hero h1 .penza{transform:none;box-shadow:none;border-radius:12px;background:linear-gradient(120deg,#e34b58,#b83242)}
+.hero p{letter-spacing:1.5px;text-transform:none}
+.hcard,.bigcard,.card,.summary,.result{border-radius:20px;box-shadow:none}
+.hcard:hover,.bigcard:hover,.card:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(0,0,0,.24)}
+.hcard .ico,.bigcard .ico{font-family:var(--font-body);font-size:12px;font-weight:800;letter-spacing:1px;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--yellow)}
+.hcard h3,.bigcard h3,.qtitle,.result h2{font-family:var(--font-body);font-weight:800;letter-spacing:-.4px;text-transform:none}
+.hcard p,.bigcard p{letter-spacing:0;text-transform:none}
+.hcard.pods,.hcard.tob,.hcard.info,.bigcard.pods,.bigcard.tob{border-top-width:2px}
+.hbtn{border-radius:14px;width:auto;min-width:44px;padding:0 12px;font-size:12px}
+#soundBtn{width:44px;min-width:44px;padding:0;border-radius:14px}
+.sound-icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#soundBtn[aria-pressed="true"]{color:#8d98a8;border-color:rgba(141,152,168,.4)}
+#soundBtn[aria-pressed="true"] .sound-wave{opacity:.18}
+#soundBtn .sound-wave{transition:opacity .2s}
+.photowrap{margin:0 auto 22px;width:100%;max-width:440px}
+.photobox{width:100%;height:auto;aspect-ratio:1;padding:18px;background:radial-gradient(ellipse at center,rgba(255,255,255,.045),transparent 70%);border:1px solid rgba(255,255,255,.09);border-radius:24px;box-shadow:none;clip-path:none;animation:none}
+.photobox img{width:100%;height:100%;object-fit:contain;mix-blend-mode:normal}
+body.theme-pods .photobox,body.theme-tobacco .photobox{border:1px solid rgba(255,255,255,.10);border-radius:24px;box-shadow:none;clip-path:none;animation:none}
+.qcard{border-radius:18px!important;clip-path:none!important;border-left:2px solid rgba(255,255,255,.16)!important;background:rgba(25,26,31,.94)!important}
+.qtext{letter-spacing:0;text-transform:none;color:#f0c77d}
+.qtext::before{content:''}
+.opt{border-radius:14px!important;font-weight:650;letter-spacing:0}
+.opt:hover:not(:disabled){transform:translateY(-2px);box-shadow:none}
+.opt.imgopt{flex:1 1 calc(25% - 10px);min-width:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;background:#17181d;border:1px solid rgba(255,255,255,.12);border-radius:16px}
+.opt.imgopt img{width:100%;height:clamp(125px,18vw,190px);object-fit:contain;border-radius:10px;background:transparent;mix-blend-mode:normal}
+.opt.imgopt .coil-label{font-size:12px;line-height:1.35;color:#c5c7ce;font-weight:650;overflow-wrap:anywhere;text-align:center}
+.card img{height:250px;object-fit:contain;background:radial-gradient(ellipse at center,rgba(255,255,255,.035),transparent 72%);mix-blend-mode:screen;border-radius:14px}
+.btn{font-family:var(--font-body);font-size:13px;font-weight:800;letter-spacing:.2px;text-transform:none;border-radius:14px;box-shadow:none}
+.btn:hover{box-shadow:none}
+.chip{border-radius:12px;text-transform:none;letter-spacing:0}
+.result img{background:transparent;mix-blend-mode:normal;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.22))}
+.summary .dp-result-image{display:block;width:min(220px,70%);height:210px;object-fit:contain;margin:0 auto 16px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.32));animation:dpIn .65s cubic-bezier(.2,1.2,.4,1)}
+.summary .dp-result-image.dp-angry{width:min(310px,82%);height:auto;max-height:210px;aspect-ratio:1000/667;object-fit:contain}
+.hud-item{letter-spacing:0;text-transform:none;border-radius:14px}
+@media(max-width:700px){.photobox{padding:10px}.opt.imgopt{flex:1 1 calc(50% - 6px);min-width:calc(50% - 6px);padding:9px}.opt.imgopt img{height:clamp(110px,32vw,155px)}.card img{height:210px}.hero h1{letter-spacing:-1px}}
+
+
+.muted{color:#8e929d!important;font-size:12px!important}.mistake-list{text-align:left;margin:22px auto 0;max-width:760px}.mistake-list h3{font-size:15px;margin-bottom:12px}.mistake{display:grid;gap:5px;padding:14px;margin:9px 0;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.025)}.mistake span{color:#c3c6ce;font-size:13px}.mistake small{color:#9da2ad;font-size:12px}.success-note{color:#91d6a0!important}
+
+
+/* Навигация на главную через логотип */
+.brand-home{display:flex;align-items:center;gap:8px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;flex:0 0 auto}
+.brand-home:focus-visible{outline:2px solid var(--yellow);outline-offset:5px;border-radius:8px}
+.brand-home .logoimg{height:40px;width:auto;object-fit:contain}
+.brand-home .logotext{display:none}
+.brand-home:hover{opacity:.86}
+.social-head{font-family:var(--font-body);font-size:12px;letter-spacing:.2px}
+.social-head.vk-head:hover{background:#2787F5;border-color:#2787F5;color:#fff;box-shadow:0 0 0 4px rgba(39,135,245,.14);transform:translateY(-2px)}
+.social-head.tg-head:hover{background:#229ED9;border-color:#229ED9;color:#fff;box-shadow:0 0 0 4px rgba(34,158,217,.14);transform:translateY(-2px)}
+.home-cards{grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch}
+.home-cards>.hcard:nth-child(-n+3){grid-column:span 2}
+.home-cards>.hcard:nth-child(n+4){grid-column:span 3}
+.home-hint{margin-top:16px;color:#9297a2;font-size:12px}
+.opt.imgopt img{display:block}
+@media(max-width:760px){.home-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.home-cards>.hcard:nth-child(-n+3){grid-column:span 1}.home-cards>.hcard:nth-child(3){grid-column:1/-1}.home-cards>.hcard:nth-child(n+4){grid-column:span 1}}
+@media(max-width:520px){header{gap:9px}.brand-home .logoimg{height:34px}nav{order:3;width:100%;margin-left:0}.social-head{min-width:42px;padding:0 10px}.home-cards{gap:12px}.hcard{padding:20px 16px;min-height:155px}.hcard h3{font-size:18px}}
+
+
+/* ===== Мобильное меню и новые разделы ===== */
+.header-panel{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+.header-panel nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.header-tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.section-intro{margin:8px 0 24px}.section-intro h2{font-size:clamp(25px,5vw,36px);font-weight:850;letter-spacing:-.8px;margin:8px 0}.section-intro p{color:#a5a9b3;font-size:14px;line-height:1.6;max-width:680px}
+.control-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:760px;margin:20px auto}
+.bigcard.hookah{border-top:2px solid #68a9a0}.bigcard.bowls{border-top:2px solid #b18bd2}
+.hcard.control-card{border-top:2px solid var(--yellow)}.home-cards>.hcard.control-card{grid-column:2/span 4}
+.info-select{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin:0 auto}
+.info-select .bigcard{width:100%;min-height:190px}
+.info-detail-card{padding:20px;border-radius:18px;background:linear-gradient(155deg,#202229,#17191e);border:1px solid rgba(255,255,255,.09);animation:fadeUp .42s both}
+.info-detail-card h3{font-size:16px;line-height:1.35;margin:0 0 9px;color:#f0c77d}.info-detail-card p{font-size:13px;line-height:1.65;color:#b9bdc7;margin-top:6px}
+.info-detail-card .part-no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.07);color:#e6b45c;font-weight:800;font-size:11px;margin-bottom:12px}
+.info-detail-card .tip{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.045);color:#d8dbe2;font-size:12px;line-height:1.55}.info-detail-card .tagline{display:inline-block;margin-top:10px;color:#91c9c1;font-size:11px;font-weight:800}
+@media(max-width:700px){
+ header{display:flex;align-items:center;flex-wrap:wrap;padding:9px 14px;padding-top:calc(9px + env(safe-area-inset-top));gap:0;min-height:58px}
+ .brand-home{min-height:40px;position:relative;z-index:2}.brand-home .logoimg{height:34px}
+ .header-panel{flex:1 0 100%;width:100%;display:flex;flex-direction:column;max-height:0;opacity:0;pointer-events:none;overflow:hidden;transition:max-height .34s ease,opacity .22s ease,margin .32s ease;margin-top:0}
+ .header-panel nav,.header-tools{min-height:0;overflow:hidden}.header-panel nav{order:0;width:100%;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding-top:0}
+ .header-tools{order:1}.header-panel .navbtn{width:100%;min-height:44px;padding:10px 9px;font-size:12px}.header-tools{display:flex;justify-content:center;gap:10px;padding-top:0}
+ header.menu-open .header-panel{max-height:260px;opacity:1;pointer-events:auto;margin-top:12px}
+ header.menu-open .header-panel nav{padding-top:2px}header.menu-open .header-tools{padding-top:8px;padding-bottom:3px}
+ header.menu-open{box-shadow:0 16px 35px rgba(0,0,0,.32)}header:not(.menu-open) .header-panel>*{visibility:hidden}
+ .header-panel>*{min-height:0}.header-tools .hbtn{height:42px}.header-panel nav .navbtn:nth-child(4){grid-column:1/-1}
+ .home-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.home-cards>.hcard{grid-column:span 1!important}.home-cards>.hcard:nth-child(3),.home-cards>.hcard:nth-child(4){grid-column:1/-1!important}
+ .control-choices{grid-template-columns:1fr}.info-select{grid-template-columns:1fr;gap:14px}.info-select .bigcard{min-height:160px;padding:23px}
+}
+@media(min-width:701px){.header-panel{display:flex!important}}
+@media(prefers-reduced-motion:reduce){.header-panel{transition:none}}
+
 </style>
 </head>
 <body class="theme-home">
@@ -228,20 +319,25 @@ footer a:hover{color:var(--red)}
 <div class="techfx"></div>
 <div id="confetti"></div>
 
-<div id="dpToast"><img id="dpImg" src="" alt=""><div class="ph" id="dpPhrase"></div></div>
 
 <header>
-  <img class="logoimg" src="logo.png" alt="DYMSHOP" onerror="this.style.display='none';document.getElementById('logotext').style.display='block'">
-  <div class="logotext" id="logotext">DYMSHOP <b>PENZA</b></div>
-  <nav>
-    <button class="navbtn active" onclick="go('home',this)">Главная</button>
-    <button class="navbtn" onclick="startQuiz('pods',this)">⚡ Под-системы</button>
-    <button class="navbtn" onclick="startQuiz('tobacco',this)">🌿 Табаки</button>
-    <button class="navbtn" onclick="go('info',this)">📚 Инфо</button>
-  </nav>
-  <a class="hbtn" href="https://m.vk.ru/dym_penza#section=main" target="_blank" title="ВКонтакте">VK</a>
-  <a class="hbtn" href="https://t.me/dymshop58" target="_blank" title="Telegram">TG</a>
-  <button class="hbtn" id="soundBtn" title="Звук">🔊</button>
+  <button class="brand-home" type="button" aria-label="На главную" aria-expanded="false">
+    <img class="logoimg" src="logo.png" alt="DYMSHOP" onerror="this.style.display='none';document.getElementById('logotext').style.display='block'">
+    <span class="logotext" id="logotext">DYMSHOP <b>PENZA</b></span>
+  </button>
+  <div class="header-panel" id="headerPanel">
+    <nav>
+      <button class="navbtn" onclick="startQuiz('pods',this)">Под-системы</button>
+      <button class="navbtn" onclick="startQuiz('tobacco',this)">Табаки</button>
+      <button class="navbtn" onclick="goControl(this)">Контрольные</button>
+      <button class="navbtn" onclick="go('info',this)">База знаний</button>
+    </nav>
+    <div class="header-tools">
+      <a class="hbtn social-head vk-head" href="https://m.vk.ru/dym_penza#section=main" target="_blank" rel="noopener" title="ВКонтакте">VK</a>
+      <a class="hbtn social-head tg-head" href="https://t.me/dymshop58" target="_blank" rel="noopener" title="Telegram">TG</a>
+      <button class="hbtn sound-toggle" id="soundBtn" title="Выключить звук" aria-label="Выключить звук" aria-pressed="false"><svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="sound-wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+    </div>
+  </div>
 </header>
 
 <main>
@@ -252,13 +348,19 @@ footer a:hover{color:var(--red)}
       <p>Федеральная сеть кальянных и vape магазинов</p>
     </div>
     <div class="home-cards">
-      <div class="hcard pods" onclick="startQuiz('pods',null)"><span class="ico">🔋</span><h3>Квиз: Под-системы</h3><p>Мощность, аккумуляторы, сопротивление и картриджи. Техно-режим для профи.</p></div>
-      <div class="hcard tob" onclick="startQuiz('tobacco',null)"><span class="ico">🌿</span><h3>Квиз: Табаки</h3><p>Название, крепость и лист. Дымной режим для вкусовых.</p></div>
-      <div class="hcard info" onclick="go('info',null)"><span class="ico">📚</span><h3>База знаний</h3><p>Каталог под-систем и табаков с фильтрами по брендам и крепости.</p></div>
+      <div class="hcard pods" onclick="startQuiz('pods',null)"><span class="ico">01</span><h3>Квиз: Под-системы</h3><p>Название, аккумулятор и мощность, тип активации, сопротивление и совместимость.</p></div>
+      <div class="hcard tob" onclick="startQuiz('tobacco',null)"><span class="ico">02</span><h3>Квиз: Табаки</h3><p>Название, крепость и состав табака с повторением сложных характеристик.</p></div>
+      <div class="hcard info" onclick="go('info',null)"><span class="ico">03</span><h3>База знаний</h3><p>Каталог под-систем и табаков с фильтрами по брендам и крепости.</p></div>
+      <div class="hcard control-card" onclick="goControl(null)"><span class="ico">04</span><h3>Контрольные</h3><p>Выберите направление и пройдите полную проверку знаний без повторов.</p></div>
     </div>
-    <div class="socials">
-      <a class="soc vk" href="https://m.vk.ru/dym_penza#section=main" target="_blank">Группа ВКонтакте</a>
-      <a class="soc tg" href="https://t.me/dymshop58" target="_blank">Telegram-канал</a>
+  </section>
+
+  <!-- ВЫБОР КОНТРОЛЬНОЙ -->
+  <section class="view" id="view-control">
+    <div class="section-intro"><button class="btn ghost backbtn" onclick="go('home',null)">← На главную</button><h2>Контрольные</h2><p>Выберите категорию. Все позиции будут показаны по очереди, без случайных повторов.</p></div>
+    <div class="control-choices">
+      <div class="bigcard pods" onclick="startQuiz('pods',null,'control')"><span class="ico">01</span><h3>Под-системы</h3><p>Проверка названий, характеристик и совместимости всех устройств.</p></div>
+      <div class="bigcard tob" onclick="startQuiz('tobacco',null,'control')"><span class="ico">02</span><h3>Табаки</h3><p>Проверка ассортимента, крепости и состава табачных смесей.</p></div>
     </div>
   </section>
 
@@ -269,7 +371,7 @@ footer a:hover{color:var(--red)}
       <div class="hud">
         <div class="hud-item">Точность <b id="hPct">—</b></div>
         <div class="hud-item">Верно <b id="hScore">0</b>/<b id="hTotal">0</b></div>
-        <div class="hud-item">Серия <b class="red" id="hStreak">0</b>🔥</div>
+        <div class="hud-item">Серия <b class="red" id="hStreak">0</b></div>
       </div>
     </div>
     <div class="pbar"><div class="pfill" id="pfill"></div></div>
@@ -283,8 +385,10 @@ footer a:hover{color:var(--red)}
   <!-- ИНФО -->
   <section class="view" id="view-info">
     <div id="infoSelect" class="info-select">
-      <div class="bigcard pods" onclick="openCat('pods')"><span class="ico">🔋</span><h3>Под-системы</h3><p>Устройства, мощность, аккумуляторы и совместимые испарители</p></div>
-      <div class="bigcard tob" onclick="openCat('tobacco')"><span class="ico">🌿</span><h3>Табаки</h3><p>Крепость, бленды и типы листа по всем позициям магазина</p></div>
+      <div class="bigcard pods" onclick="openCat('pods')"><span class="ico">01</span><h3>Под-системы</h3><p>Устройства, мощность, аккумуляторы и совместимые испарители</p></div>
+      <div class="bigcard tob" onclick="openCat('tobacco')"><span class="ico">02</span><h3>Табаки</h3><p>Крепость, бленды и типы листа по всем позициям магазина</p></div>
+      <div class="bigcard hookah" onclick="openCat('hookah')"><span class="ico">03</span><h3>Устройство кальяна</h3><p>Основные детали, назначение элементов и путь воздушного потока</p></div>
+      <div class="bigcard bowls" onclick="openCat('bowls')"><span class="ico">04</span><h3>Виды чаш</h3><p>Формы, материалы и особенности разных типов чаш</p></div>
     </div>
     <div id="infoList" class="hidden">
       <button class="btn ghost backbtn" onclick="infoHome()">← Все категории</button>
@@ -359,29 +463,29 @@ const TOB=[
 ];
 /* ================= ДАННЫЕ: ПОД-СИСТЕМЫ (23) ================= */
 const PODS=[
-{n:"Brusko Minican Twin System",b:"Brusko",p:"бруско твин систем",bat:"2600 мАч",pow:"до 30 Вт",res:"0.8–1.2 Ом",coil:"бруско миникан",d:"Картриджи Brusko Minican / Minican 3–5; испаритель Minican 3 AF Mesh Coil"},
-{n:"Brusko Aspire Flexus Blok",b:"Brusko",p:"бруско флексус блок",bat:"1200 мАч",pow:"12–18 Вт",res:"0.6–1.0 Ом",coil:"бруско флекс",d:"Испарители Aspire AF Mesh / Brusko Flexus AF Mesh (0.6 / 1.0 Ом)"},
-{n:"Brusko Aspire Flexus Stik",b:"Brusko",p:"бруско флексус стик",bat:"1200 мАч",pow:"12–18 Вт",res:"0.6–1.0 Ом",coil:"бруско флекс",d:"Испарители Aspire AF Mesh / Brusko Flexus AF Mesh (0.6 / 1.0 Ом)"},
-{n:"Brusko Minican Flick",b:"Brusko",p:"бруско флик",bat:"650 мАч",pow:"до 14 Вт",res:"0.8–1.2 Ом",coil:"бруско миникан",d:"Картриджи линейки Brusko Minican; испаритель Minican 3 AF Mesh Coil"},
-{n:"GeekVape Aegis Boost 3",b:"GeekVape",p:"буст 3",bat:"3000 мАч",pow:"5–60 Вт",res:"0.2–1.2 Ом",coil:"серия б",d:"Испарители GeekVape B Series Coil (B0.2–B1.2)"},
-{n:"GeekVape B100",b:"GeekVape",p:"буст 100",bat:"Съёмный (18650/21700)",pow:"5–100 Вт",res:"0.15–0.5 Ом",coil:"серия п",d:"Испарители GeekVape P Series Coil (0.15–0.5 Ом)"},
-{n:"Smoant Knight 80",b:"Smoant",p:"кнайт 80",bat:"Съёмный (18650)",pow:"1–80 Вт",res:"0.2–0.6 Ом",coil:"кнайт 80",d:"Испарители Smoant K-Series (K-1, K-2, K-3)"},
-{n:"Smoant Levin PK",b:"Smoant",p:"левин пк",bat:"1000 мАч",pow:"до 25 Вт",res:"0.6–1.0 Ом",coil:"левин",d:"Картриджи Smoant Levin / Levin Pro (0.6 / 0.8 / 1.0 Ом)"},
-{n:"Smoant Pasito 2",b:"Smoant",p:"пасито 2",bat:"2500 мАч",pow:"1–80 Вт",res:"0.15–0.6 Ом",coil:"пасито 2 и 3",d:"Испарители Smoant K-Series (K-1…K-5)"},
-{n:"Smoant Pasito 3",b:"Smoant",p:"пасито 3",bat:"2800 мАч",pow:"5–100 Вт",res:"0.15–0.6 Ом",coil:"пасито 2 и 3",d:"Испарители Smoant K-Series (K-1…K-5)"},
-{n:"GeekVape Aegis Hero 5",b:"GeekVape",p:"хиро 5",bat:"2000 мАч",pow:"5–50 Вт",res:"0.2–1.2 Ом",coil:"серия б",d:"Испарители GeekVape B Series Coil"},
-{n:"GeekVape Aegis H45 Classic",b:"GeekVape",p:"хиро х45 классик",bat:"1400 мАч",pow:"5–45 Вт",res:"0.2–1.2 Ом",coil:"серия б",d:"Испарители GeekVape B Series Coil"},
-{n:"GeekVape Aegis H45",b:"GeekVape",p:"хиро х45",bat:"1400 мАч",pow:"5–45 Вт",res:"0.2–1.2 Ом",coil:"серия б",d:"Испарители GeekVape B Series Coil"},
-{n:"Vaporesso XROS 3 Nano",b:"Vaporesso",p:"хрос 3 нано",bat:"1000 мАч",pow:"11–21 Вт",res:"0.6–1.2 Ом",coil:"хросы",d:"Картриджи Vaporesso XROS Series Pod (0.6–1.2 Ом)"},
-{n:"Vaporesso XROS 4 Mini",b:"Vaporesso",p:"хрос 4 мини",bat:"1000 мАч",pow:"до 30 Вт",res:"0.4–1.2 Ом",coil:"хросы",d:"Картриджи Vaporesso XROS Series Pod (0.4–1.2 Ом, Corex 2.0)"},
-{n:"Vaporesso XROS 4",b:"Vaporesso",p:"хрос 4",bat:"1000 мАч",pow:"до 30 Вт",res:"0.4–1.2 Ом",coil:"хросы",d:"Картриджи Vaporesso XROS Series Pod (0.4–1.2 Ом)"},
-{n:"Vaporesso XROS 5 Mini",b:"Vaporesso",p:"хрос 5 мини",bat:"1500 мАч",pow:"до 30 Вт",res:"0.4–1.2 Ом",coil:"хросы",d:"Картриджи Vaporesso XROS Series Pod"},
-{n:"Vaporesso XROS 5",b:"Vaporesso",p:"хрос 5",bat:"1500 мАч",pow:"до 30 Вт",res:"0.4–1.2 Ом",coil:"хросы",d:"Картриджи Vaporesso XROS Series Pod"},
-{n:"Vaporesso XROS 6 Mini",b:"Vaporesso",p:"хрос 6 мини",bat:"1600–1800 мАч",pow:"5–30 Вт",res:"0.4–1.2 Ом",coil:"хросы",d:"Картриджи Vaporesso XROS Series Pod"},
-{n:"Vaporesso XROS 6",b:"Vaporesso",p:"хрос 6",bat:"1600–1800 мАч",pow:"5–30 Вт",res:"0.4–1.2 Ом",coil:"хросы",d:"Картриджи Vaporesso XROS Series Pod"},
-{n:"Vaporesso XROS Mini",b:"Vaporesso",p:"хрос мини",bat:"1000 мАч",pow:"11–16 Вт",res:"0.6–1.2 Ом",coil:"хрос мини",d:"Картриджи Vaporesso XROS Series Pod (0.6–1.2 Ом; кроме 0.4 Ом)"},
-{n:"Vaporesso XROS Pro 2",b:"Vaporesso",p:"хрос про 2",bat:"2000 мАч",pow:"до 30 Вт",res:"0.4–1.2 Ом",coil:"хросы",d:"Картриджи Vaporesso XROS Series Pod (0.4–1.2 Ом)"},
-{n:"Voopoo Vmate i3",b:"Voopoo",p:"вимейт ай3",bat:"1500 мАч",pow:"до 30 Вт",res:"0.4–1.0 Ом",coil:"вупу",d:"Картриджи Voopoo Vmate Top Fill / Vmate V2 (0.4 / 0.7 / 1.0 Ом)"}
+{n:"Brusko Minican Twin System",b:"Brusko",p:"бруско твин систем",bat:"2600 мАч",pow:"до 30 Вт",res:"0.8–1.2 Ом",coil:"бруско миникан",draw:"С кнопки",d:"Картриджи Brusko Minican / Minican 3–5; испаритель Minican 3 AF Mesh Coil"},
+{n:"Brusko Aspire Flexus Blok",b:"Brusko",p:"бруско флексус блок",bat:"1200 мАч",pow:"12–18 Вт",res:"0.6–1.0 Ом",coil:"бруско флекс",draw:"С кнопки",d:"Испарители Aspire AF Mesh / Brusko Flexus AF Mesh (0.6 / 1.0 Ом)"},
+{n:"Brusko Aspire Flexus Stik",b:"Brusko",p:"бруско флексус стик",bat:"1200 мАч",pow:"12–18 Вт",res:"0.6–1.0 Ом",coil:"бруско флекс",draw:"С кнопки",d:"Испарители Aspire AF Mesh / Brusko Flexus AF Mesh (0.6 / 1.0 Ом)"},
+{n:"Brusko Minican Flick",b:"Brusko",p:"бруско флик",bat:"650 мАч",pow:"до 14 Вт",res:"0.8–1.2 Ом",coil:"бруско миникан",draw:"Без кнопки",d:"Картриджи линейки Brusko Minican; испаритель Minican 3 AF Mesh Coil"},
+{n:"GeekVape Aegis Boost 3",b:"GeekVape",p:"буст 3",bat:"3000 мАч",pow:"5–60 Вт",res:"0.2–1.2 Ом",coil:"серия б",draw:"С кнопки",d:"Испарители GeekVape B Series Coil (B0.2–B1.2)"},
+{n:"GeekVape B100",b:"GeekVape",p:"буст 100",bat:"Съёмный (18650/21700)",pow:"5–100 Вт",res:"0.15–0.5 Ом",coil:"серия п",draw:"С кнопки",d:"Испарители GeekVape P Series Coil (0.15–0.5 Ом)"},
+{n:"Smoant Knight 80",b:"Smoant",p:"кнайт 80",bat:"Съёмный (18650)",pow:"1–80 Вт",res:"0.2–0.6 Ом",coil:"кнайт 80",draw:"С кнопки",d:"Испарители Smoant K-Series (K-1, K-2, K-3)"},
+{n:"Smoant Levin PK",b:"Smoant",p:"левин пк",bat:"1000 мАч",pow:"до 25 Вт",res:"0.6–1.0 Ом",coil:"левин",draw:"С кнопки",d:"Картриджи Smoant Levin / Levin Pro (0.6 / 0.8 / 1.0 Ом)"},
+{n:"Smoant Pasito 2",b:"Smoant",p:"пасито 2",bat:"2500 мАч",pow:"1–80 Вт",res:"0.15–0.6 Ом",coil:"пасито 2 и 3",draw:"С кнопки",d:"Испарители Smoant K-Series (K-1…K-5)"},
+{n:"Smoant Pasito 3",b:"Smoant",p:"пасито 3",bat:"2800 мАч",pow:"5–100 Вт",res:"0.15–0.6 Ом",coil:"пасито 2 и 3",draw:"С кнопки",d:"Испарители Smoant K-Series (K-1…K-5)"},
+{n:"GeekVape Aegis Hero 5",b:"GeekVape",p:"хиро 5",bat:"2000 мАч",pow:"5–50 Вт",res:"0.2–1.2 Ом",coil:"серия б",draw:"С кнопки",d:"Испарители GeekVape B Series Coil"},
+{n:"GeekVape Aegis H45 Classic",b:"GeekVape",p:"хиро х45 классик",bat:"1400 мАч",pow:"5–45 Вт",res:"0.2–1.2 Ом",coil:"серия б",draw:"С кнопки",d:"Испарители GeekVape B Series Coil"},
+{n:"GeekVape Aegis H45",b:"GeekVape",p:"хиро х45",bat:"1400 мАч",pow:"5–45 Вт",res:"0.2–1.2 Ом",coil:"серия б",draw:"С кнопки",d:"Испарители GeekVape B Series Coil"},
+{n:"Vaporesso XROS 3 Nano",b:"Vaporesso",p:"хрос 3 нано",bat:"1000 мАч",pow:"11–21 Вт",res:"0.6–1.2 Ом",coil:"хросы",draw:"Без кнопки",d:"Картриджи Vaporesso XROS Series Pod (0.6–1.2 Ом)"},
+{n:"Vaporesso XROS 4 Mini",b:"Vaporesso",p:"хрос 4 мини",bat:"1000 мАч",pow:"до 30 Вт",res:"0.4–1.2 Ом",coil:"хросы",draw:"Без кнопки",d:"Картриджи Vaporesso XROS Series Pod (0.4–1.2 Ом, Corex 2.0)"},
+{n:"Vaporesso XROS 4",b:"Vaporesso",p:"хрос 4",bat:"1000 мАч",pow:"до 30 Вт",res:"0.4–1.2 Ом",coil:"хросы",draw:"С кнопки",d:"Картриджи Vaporesso XROS Series Pod (0.4–1.2 Ом)"},
+{n:"Vaporesso XROS 5 Mini",b:"Vaporesso",p:"хрос 5 мини",bat:"1500 мАч",pow:"до 30 Вт",res:"0.4–1.2 Ом",coil:"хросы",draw:"Без кнопки",d:"Картриджи Vaporesso XROS Series Pod"},
+{n:"Vaporesso XROS 5",b:"Vaporesso",p:"хрос 5",bat:"1500 мАч",pow:"до 30 Вт",res:"0.4–1.2 Ом",coil:"хросы",draw:"С кнопки",d:"Картриджи Vaporesso XROS Series Pod"},
+{n:"Vaporesso XROS 6 Mini",b:"Vaporesso",p:"хрос 6 мини",bat:"1600–1800 мАч",pow:"5–30 Вт",res:"0.4–1.2 Ом",coil:"хросы",draw:"Без кнопки",d:"Картриджи Vaporesso XROS Series Pod"},
+{n:"Vaporesso XROS 6",b:"Vaporesso",p:"хрос 6",bat:"1600–1800 мАч",pow:"5–30 Вт",res:"0.4–1.2 Ом",coil:"хросы",draw:"С кнопки",d:"Картриджи Vaporesso XROS Series Pod"},
+{n:"Vaporesso XROS Mini",b:"Vaporesso",p:"хрос мини",bat:"1000 мАч",pow:"11–16 Вт",res:"0.6–1.2 Ом",coil:"хрос мини",draw:"Без кнопки",d:"Картриджи Vaporesso XROS Series Pod (0.6–1.2 Ом; кроме 0.4 Ом)"},
+{n:"Vaporesso XROS Pro 2",b:"Vaporesso",p:"хрос про 2",bat:"2000 мАч",pow:"до 30 Вт",res:"0.4–1.2 Ом",coil:"хросы",draw:"С кнопки",d:"Картриджи Vaporesso XROS Series Pod (0.4–1.2 Ом)"},
+{n:"Voopoo Vmate i3",b:"Voopoo",p:"вимейт ай3",bat:"1500 мАч",pow:"до 30 Вт",res:"0.4–1.0 Ом",coil:"вупу",draw:"Без кнопки",d:"Картриджи Voopoo Vmate Top Fill / Vmate V2 (0.4 / 0.7 / 1.0 Ом)"}
 ];
 
 /* ================= КОНСТАНТЫ ================= */
@@ -402,30 +506,32 @@ const PH_NO=["Ай. Почти.","Не-а. Запомни!","Провал. Но 
 const RES_BAD=["Ладно… сделаем вид, что этого не было.","Клиент такое не простит. Ещё раз!","Даже моя бабушка знает подики лучше.","Больше похожего на правду я не видел."];
 const RES_GOOD=["Ого! Да ты реально в теме!","Неплохо! Почти идеально!","Магистр дыма! Респект!","Максим гордится тобой!"];
 
-/* ================= ЗВУК: только синтез, без файлов ================= */
+/* ================= ЗВУК: Web Audio API, без внешних файлов ================= */
 let muted=localStorage.getItem("dym_muted")==="1", AC=null;
 function playSound(ev){
-  if(muted)return;
-  try{
-    if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
-    if(AC.state==="suspended")AC.resume();
-    const t=(f,d,ty,v,w)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty||"sine";o.frequency.value=f;
-      g.gain.setValueAtTime(0,AC.currentTime+(w||0));g.gain.linearRampToValueAtTime(v||.1,AC.currentTime+(w||0)+.01);
-      g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+(w||0)+d);o.connect(g);g.connect(AC.destination);
-      o.start(AC.currentTime+(w||0));o.stop(AC.currentTime+(w||0)+d+.05);};
-    if(ev==="correct"){t(660,.14);t(880,.2,"sine",.1,.12);}
-    else if(ev==="wrong"){t(180,.28,"sawtooth",.08);t(120,.3,"sawtooth",.06,.1);}
-    else if(ev==="round"){[523,659,784,1046].forEach((f,i)=>t(f,.2,"sine",.1,i*.1));}
-    else if(ev==="swipe"){t(440,.1,"triangle",.07);}
-    else t(520,.08,"triangle",.06);
-  }catch(e){}
+ if(muted)return;
+ try{
+  if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
+  if(AC.state==="suspended")AC.resume();
+  const now=AC.currentTime;
+  const tone=(freq,duration,opts={})=>{
+   const osc=AC.createOscillator(),gain=AC.createGain(),start=now+(opts.delay||0);
+   osc.type=opts.type||"sine";osc.frequency.setValueAtTime(freq,start);
+   if(opts.slide)osc.frequency.exponentialRampToValueAtTime(opts.slide,start+duration);
+   gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(opts.volume||.04,start+.018);
+   gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+   osc.connect(gain);gain.connect(AC.destination);osc.start(start);osc.stop(start+duration+.03);
+  };
+  if(ev==="correct"){tone(587,.12,{volume:.035});tone(784,.18,{delay:.075,volume:.04});tone(988,.16,{delay:.15,volume:.032});}
+  else if(ev==="wrong"){tone(260,.16,{type:"triangle",slide:190,volume:.035});tone(164,.2,{delay:.08,volume:.03});}
+  else if(ev==="round"){[523,659,784,1047].forEach((f,i)=>tone(f,.24,{delay:i*.085,volume:.035}));}
+  else if(ev==="swipe"){tone(440,.075,{type:"triangle",slide:660,volume:.025});}
+  else tone(520,.065,{volume:.025});
+ }catch(e){}
 }
-document.getElementById("soundBtn").onclick=e=>{
-  muted=!muted;localStorage.setItem("dym_muted",muted?"1":"0");
-  e.target.textContent=muted?"🔇":"🔊";if(!muted)playSound("click");
-};
-if(muted)document.getElementById("soundBtn").textContent="🔇";
-
+function updateSoundButton(){const b=document.getElementById("soundBtn");b.setAttribute("aria-pressed",muted?"true":"false");b.setAttribute("aria-label",muted?"Включить звук":"Выключить звук");b.title=muted?"Включить звук":"Выключить звук";}
+document.getElementById("soundBtn").onclick=()=>{muted=!muted;localStorage.setItem("dym_muted",muted?"1":"0");updateSoundButton();if(!muted)playSound("click");};
+updateSoundButton();
 /* ================= НАВИГАЦИЯ / ТЕМЫ ================= */
 function setTheme(t){document.body.className="theme-"+t;}
 function showView(id){
@@ -437,23 +543,18 @@ function markNav(btn){
   document.querySelectorAll(".navbtn").forEach(b=>b.classList.remove("active"));
   if(btn)btn.classList.add("active");
 }
-function go(view,btn){
-  playSound("swipe");markNav(btn);
-  if(view==="home"){setTheme("home");showView("view-home");}
-  if(view==="info"){setTheme("info");showView("view-info");infoHome();}
+function closeMobileMenu(){document.querySelector("header").classList.remove("menu-open");const b=document.querySelector(".brand-home");if(b)b.setAttribute("aria-expanded","false");}
+function goControl(btn){playSound("swipe");markNav(btn);closeMobileMenu();setTheme("info");showView("view-control");}
+function go(view,btn){playSound("swipe");markNav(btn);closeMobileMenu();if(view==="home"){setTheme("home");showView("view-home");}if(view==="info"){setTheme("info");showView("view-info");infoHome();}}
+function setupMobileMenu(){
+ const header=document.querySelector("header"),brand=document.querySelector(".brand-home"),panel=document.getElementById("headerPanel");let sy=0,sx=0;
+ brand.setAttribute("aria-expanded","false");brand.addEventListener("click",()=>{if(window.matchMedia("(max-width:700px)").matches){if(header.classList.contains("menu-open")){closeMobileMenu();go("home",null);}else{header.classList.add("menu-open");brand.setAttribute("aria-expanded","true");playSound("click");}}else go("home",null);});
+ document.addEventListener("pointerdown",e=>{if(window.matchMedia("(max-width:700px)").matches&&header.classList.contains("menu-open")&&!header.contains(e.target))closeMobileMenu();});
+ panel.addEventListener("touchstart",e=>{sy=e.touches[0].clientY;sx=e.touches[0].clientX;},{passive:true});
+ panel.addEventListener("touchend",e=>{if(!header.classList.contains("menu-open"))return;const dy=e.changedTouches[0].clientY-sy,dx=e.changedTouches[0].clientX-sx;if(dy>55&&Math.abs(dy)>Math.abs(dx)*1.25)closeMobileMenu();},{passive:true});
+ window.addEventListener("resize",()=>{if(!window.matchMedia("(max-width:700px)").matches)closeMobileMenu();});
 }
-
-/* ================= ДЭДПУЛ-ТОСТ (плавно, держится ~3.2 c) ================= */
-let dpTimer=null,dpHideTimer=null;
-function dpToast(kind){
-  const box=document.getElementById("dpToast"),img=document.getElementById("dpImg"),ph=document.getElementById("dpPhrase");
-  clearTimeout(dpTimer);clearTimeout(dpHideTimer);
-  img.onerror=()=>{img.src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><text x='48' y='64' font-size='58' text-anchor='middle'>"+(kind==="like"?"👍":"😾")+"</text></svg>";};
-  img.src=kind==="like"?DP_LIKE:DP_SER;
-  ph.textContent=kind==="like"?PH_OK[Math.floor(Math.random()*PH_OK.length)]:PH_NO[Math.floor(Math.random()*PH_NO.length)];
-  box.classList.remove("hide");box.classList.add("show");
-  dpTimer=setTimeout(()=>{box.classList.remove("show");box.classList.add("hide");},3200);
-}
+setupMobileMenu();
 
 /* ================= ФОТО ================= */
 function setPhoto(img,folder,base){
@@ -465,23 +566,69 @@ function setPhoto(img,folder,base){
 }
 
 /* ================= КВИЗ-ДВИЖОК ================= */
-let qType=null,cur=null,steps=[],stepIdx=0,roundOk=0,streak=0,lastIdx={tobacco:-1,pods:-1};
+let qType=null,cur=null,curIndex=-1,steps=[],stepIdx=0,roundOk=0,streak=0,lastIdx={tobacco:-1,pods:-1};
+let quizMode="training",controlIndex=0,controlMistakes=[],controlProductsDone=0;
 const session={tobacco:{c:0,t:0},pods:{c:0,t:0}};
+const trainingSeen={tobacco:[],pods:[]};
 const pct=()=>{const s=session[qType];return s.t?Math.round(s.c/s.t*100):0;};
-
-function startQuiz(type,btn){
-  qType=type;playSound("swipe");markNav(btn);
-  setTheme(type==="pods"?"pods":"tobacco");
-  showView("view-quiz");
-  document.getElementById("qTitle").innerHTML=type==="pods"?"⚡ Квиз: под-системы":"🌿 Квиз: табаки";
+const DRAW_TYPES=["С кнопки","Без кнопки"];
+const pairLabel=p=>`${p.bat} · ${p.pow}`;
+let errorMemory={};
+try{errorMemory=JSON.parse(localStorage.getItem("dym_quiz_errors_v2")||"{}");if(!errorMemory||typeof errorMemory!=="object")errorMemory={};}catch(e){errorMemory={};}
+function errorKey(type,item,field){return `${type}::${item}::${field}`;}
+function itemErrorScore(type,item){
+  const prefix=`${type}::${item}::`;
+  return Object.entries(errorMemory).reduce((sum,[key,value])=>key.startsWith(prefix)?sum+Math.max(0,Number(value)||0):sum,0);
+}
+function rememberAnswer(st,selected,correct){
+  const key=errorKey(qType,cur.n,st.key||st.q);
+  const old=Math.max(0,Number(errorMemory[key])||0);
+  errorMemory[key]=selected===correct?Math.max(0,old-.25):old+1;
+  if(errorMemory[key]<.05)delete errorMemory[key];
+  try{localStorage.setItem("dym_quiz_errors_v2",JSON.stringify(errorMemory));}catch(e){}
+}
+function weightedChoice(indices,type,arr){
+  if(indices.length===1)return indices[0];
+  const candidates=indices.filter(i=>i!==lastIdx[type]);
+  const list=candidates.length?candidates:indices;
+  const weights=list.map(i=>1+itemErrorScore(type,arr[i].n)*2.5);
+  const total=weights.reduce((a,b)=>a+b,0);let r=Math.random()*total;
+  for(let j=0;j<list.length;j++){r-=weights[j];if(r<=0)return list[j];}
+  return list[list.length-1];
+}
+function nextTrainingIndex(type,arr){
+  let seen=trainingSeen[type];
+  if(seen.length>=arr.length){
+    const weak=arr.map((p,i)=>i).filter(i=>itemErrorScore(type,arr[i].n)>.05);
+    if(weak.length){
+      const review=weightedChoice(weak,type,arr);
+      trainingSeen[type]=[review];
+      return review;
+    }
+    trainingSeen[type]=[];seen=trainingSeen[type];
+  }
+  const unseen=arr.map((p,i)=>i).filter(i=>!trainingSeen[type].includes(i));
+  const next=weightedChoice(unseen,type,arr);
+  trainingSeen[type].push(next);
+  return next;
+}
+function startQuiz(type,btn,mode="training"){
+  qType=type;quizMode=mode;playSound("swipe");markNav(btn);closeMobileMenu();
+  session[type]={c:0,t:0};streak=0;roundOk=0;controlIndex=0;controlMistakes=[];controlProductsDone=0;
+  if(mode==="training")trainingSeen[type]=[];
+  setTheme(type==="pods"?"pods":"tobacco");showView("view-quiz");
+  document.getElementById("qTitle").textContent=(mode==="control"?"Контрольная: ":"Тренировка: ")+(type==="pods"?"под-системы":"табаки");
   document.getElementById("quizResult").classList.add("hidden");
   document.getElementById("quizBody").classList.remove("hidden");
   startRound();
 }
 function startRound(){
   const arr=qType==="pods"?PODS:TOB;
-  let i;do{i=Math.floor(Math.random()*arr.length);}while(i===lastIdx[qType]&&arr.length>1);
-  lastIdx[qType]=i;cur=arr[i];
+  if(quizMode==="control"){
+    if(controlIndex>=arr.length){finishQuiz();return;}
+    curIndex=controlIndex;
+  }else curIndex=nextTrainingIndex(qType,arr);
+  cur=arr[curIndex];lastIdx[qType]=curIndex;
   steps=buildSteps();stepIdx=0;roundOk=0;
   setPhoto(document.getElementById("qPhoto"),qType==="pods"?"img_pod":"img",cur.p);
   document.getElementById("qSteps").innerHTML="";
@@ -491,22 +638,23 @@ function startRound(){
 }
 function buildSteps(){
   if(qType==="tobacco")return[
-    {q:"Как называется этот табак?",correct:cur.n,pool:TOB.map(t=>t.n),count:4},
-    {q:"Какая крепость?",correct:cur.s,pool:STR,count:5},
-    {q:"Какие листья используются?",correct:combo(cur),pool:LCOMBOS,count:4}
+    {key:"name",q:"Как называется этот табак?",correct:cur.n,pool:TOB.map(t=>t.n),count:4},
+    {key:"strength",q:"Какая крепость?",correct:cur.s,pool:STR,count:5},
+    {key:"leaf",q:"Какие листья используются?",correct:combo(cur),pool:LCOMBOS,count:4}
   ];
   return[
-    {q:"Как называется эта под-система?",correct:cur.n,pool:PODS.map(p=>p.n),count:4},
-    {q:"Аккумулятор?",correct:cur.bat,pool:BATS,count:4},
-    {q:"Мощность?",correct:cur.pow,pool:POWS,count:4},
-    {q:"Сопротивление картриджей?",correct:cur.res,pool:RESS,count:4},
-    {q:"Какие картриджи подходят?",correct:cur.coil,pool:COILS,count:3,photo:true}
+    {key:"name",q:"Как называется эта под-система?",correct:cur.n,pool:PODS.map(p=>p.n),count:4},
+    {key:"batteryPower",q:"Аккумулятор и мощность?",correct:pairLabel(cur),pool:[...new Set(PODS.map(pairLabel))],count:4},
+    {key:"draw",q:"Тип активации?",correct:cur.draw,pool:DRAW_TYPES,count:2},
+    {key:"resistance",q:"Сопротивление картриджа или испарителя?",correct:cur.res,pool:RESS,count:4},
+    {key:"coil",q:"Какие картриджи или испарители подходят?",correct:cur.coil,pool:COILS,count:4,photo:true}
   ];
 }
 function pick(correct,pool,count){
   const o=[correct],r=pool.filter(x=>x!==correct);
   while(o.length<count&&r.length)o.push(r.splice(Math.floor(Math.random()*r.length),1)[0]);
-  return o.sort(()=>Math.random()-.5);
+  for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]];}
+  return o;
 }
 function showStep(){
   const st=steps[stepIdx];
@@ -515,26 +663,27 @@ function showStep(){
   document.getElementById("qSteps").appendChild(row);
   const box=row.querySelector(".opts");
   pick(st.correct,st.pool,st.count).forEach(o=>{
-    const b=document.createElement("button");b.className="opt"+(st.photo?" imgopt":"");
-    if(st.photo){const im=document.createElement("img");setPhoto(im,"img_coil",o);b.appendChild(im);}
-    else b.textContent=o;
-    b.onclick=()=>answer(b,o,st.correct,box);
+    const b=document.createElement("button");b.className="opt"+(st.photo?" imgopt":"");b.dataset.value=o;
+    if(st.photo){
+      const im=document.createElement("img");im.alt="";im.loading="lazy";setPhoto(im,"img_coil",o);b.appendChild(im);
+      b.setAttribute("aria-label","Вариант изображения картриджа или испарителя");
+    }else b.textContent=o;
+    b.onclick=()=>answer(b,o,st.correct,box,st);
     box.appendChild(b);
   });
   row.scrollIntoView({behavior:"smooth",block:"center"});
 }
-function answer(btn,sel,correct,box){
-  playSound("click");
-  box.querySelectorAll(".opt").forEach(b=>b.disabled=true);
-  const s=session[qType];s.t++;
-  if(sel===correct){btn.classList.add("correct");s.c++;roundOk++;streak++;playSound("correct");dpToast("like");}
-  else{btn.classList.add("wrong");
-    box.querySelectorAll(".opt").forEach(b=>{
-      const val=b.classList.contains("imgopt")?cur.coil:b.textContent;
-      if(val===correct)b.classList.add("correct");});
-    streak=0;playSound("wrong");dpToast("serious");}
+function answer(btn,sel,correct,box,st){
+  playSound("click");box.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+  const s=session[qType];s.t++;rememberAnswer(st,sel,correct);
+  if(sel===correct){btn.classList.add("correct");s.c++;roundOk++;streak++;playSound("correct");}
+  else{
+    btn.classList.add("wrong");
+    box.querySelectorAll(".opt").forEach(b=>{if(b.dataset.value===correct)b.classList.add("correct");});
+    controlMistakes.push({item:cur.n,question:st.q,selected:sel,correct});
+    streak=0;playSound("wrong");
+  }
   updHud();stepIdx++;updBar();
-  /* даём время рассмотреть реакцию Дэдпула и подсветку */
   if(stepIdx<steps.length)setTimeout(showStep,1500);
   else setTimeout(roundSummary,1400);
 }
@@ -547,48 +696,75 @@ function updHud(){
 }
 function updBar(){document.getElementById("pfill").style.width=(stepIdx/steps.length*100)+"%";}
 function roundSummary(){
-  if(roundOk===steps.length){confetti();playSound("round");}
+  playSound("round");controlProductsDone++;
+  const roundPct=Math.round(roundOk/steps.length*100),roundGood=roundPct>50;
+  const dpSrc=roundGood?DP_LIKE:DP_SER,dpClass=roundGood?"dp-result-image":"dp-result-image dp-angry";
+  const isLast=quizMode==="control"&&controlIndex===(qType==="pods"?PODS:TOB).length-1;
+  const nextLabel=quizMode==="control"?(isLast?"Завершить контрольную":"Следующее устройство →"):"Следующий товар →";
+  const nextAction=quizMode==="control"?(isLast?"finishQuiz()":"nextControlRound()") : "startRound()";
   const row=document.createElement("div");row.className="summary";
-  row.innerHTML=`<h2 style="font-family:var(--font-logo);font-size:22px;text-transform:uppercase">${cur.n}</h2>
-   <p>Раунд: <b style="color:var(--yellow)">${roundOk} / ${steps.length}</b> &nbsp;•&nbsp; Общая точность: <b style="color:var(--yellow)">${pct()}%</b></p>
-   <div class="btnrow">
-     <button class="btn" onclick="startRound()">Дальше →</button>
-     <button class="btn ghost" onclick="finishQuiz()">Завершить</button>
-   </div>`;
-  document.getElementById("qSteps").appendChild(row);
-  row.scrollIntoView({behavior:"smooth",block:"center"});
+  row.innerHTML=`<img class="${dpClass}" src="${dpSrc}" alt="${roundGood?"Дэдпул доволен":"Дэдпул недоволен"}" onerror="this.style.display='none'">
+   <h2>${cur.n}</h2><p>Ответы в раунде: <b>${roundOk} / ${steps.length}</b> · Точность: <b>${roundPct}%</b></p>
+   <p class="round-verdict">${roundGood?"Хорошая работа. Продолжаем.":"Есть ошибки — обрати внимание на правильные характеристики."}</p>
+   ${quizMode==="control"?`<p class="muted">Устройство ${controlIndex+1} из ${(qType==="pods"?PODS:TOB).length}</p>`:""}
+   <div class="btnrow"><button class="btn" onclick="${nextAction}">${nextLabel}</button><button class="btn ghost" onclick="finishQuiz()">Завершить</button></div>`;
+  document.getElementById("qSteps").appendChild(row);row.scrollIntoView({behavior:"smooth",block:"center"});
 }
+function nextControlRound(){controlIndex++;startRound();}
 function finishQuiz(){
-  playSound("swipe");
-  const p=pct(),good=p>50;
+  playSound("swipe");const p=pct(),good=p>=80;
   const img=good?DP_LIKE:DP_SER;
-  const phrase=good?RES_GOOD[Math.floor(Math.random()*RES_GOOD.length)]:RES_BAD[Math.floor(Math.random()*RES_BAD.length)];
   document.getElementById("quizBody").classList.add("hidden");
   const r=document.getElementById("quizResult");r.classList.remove("hidden");
+  let review="";
+  if(quizMode==="control"){
+    const details=controlMistakes.length?`<div class="mistake-list"><h3>Разбор ошибок</h3>${controlMistakes.map(m=>`<div class="mistake"><b>${m.item}</b><span>${m.question}</span><small>Ваш ответ: ${m.selected}</small><small>Правильно: ${m.correct}</small></div>`).join("")}</div>`:`<p class="success-note">Ошибок нет. Все ответы верные.</p>`;
+    review=`<p>Пройдено устройств: <b>${controlProductsDone}</b> из <b>${(qType==="pods"?PODS:TOB).length}</b></p>${details}`;
+  }else{
+    review=`<p>Верных ответов: <b>${session[qType].c}</b> из <b>${session[qType].t}</b></p><p>Товары пройдены в текущем цикле: <b>${trainingSeen[qType].length}</b> из <b>${(qType==="pods"?PODS:TOB).length}</b></p>`;
+  }
   r.innerHTML=`<div class="result">
-    <img src="${img}" onerror="this.style.display='none'" alt="">
+    <img class="dp-result-image ${good?"":"dp-angry"}" src="${img}" alt="" onerror="this.style.display='none'">
     <div class="pct ${good?"good":"bad"}">${p}%</div>
-    <h2>${good?"Отличный результат!":"Ну такое…"}</h2>
-    <p>${phrase}</p>
-    <p>Верных ответов: <b style="color:#fff">${session[qType].c}</b> из <b style="color:#fff">${session[qType].t}</b></p>
-    <div class="btnrow">
-      <button class="btn" onclick="retry()">Пройти заново</button>
-      <button class="btn ghost" onclick="go('home',document.querySelectorAll('.navbtn')[0])">На главную</button>
-    </div></div>`;
-  if(good)confetti();
-  r.scrollIntoView({behavior:"smooth",block:"center"});
+    <h2>${quizMode==="control"?(good?"Контрольная сдана":"Контрольная завершена"): (good?"Хороший результат":"Есть что повторить")}</h2>
+    <p>${quizMode==="control"?(good?"Отличная работа. Результат зафиксирован.":"Посмотри разбор и закрепи сложные характеристики."):("Тренировка учитывает ошибки и будет чаще возвращать сложные товары.")}</p>
+    ${review}
+    <div class="btnrow"><button class="btn" onclick="retry()">${quizMode==="control"?"Пройти контрольную снова":"Начать тренировку заново"}</button></div>
+    <p class="home-hint">Чтобы вернуться на главную, нажмите на логотип DYMSHOP PENZA вверху.</p></div>`;
+  if(good)playSound("round");r.scrollIntoView({behavior:"smooth",block:"center"});
 }
-function retry(){session[qType]={c:0,t:0};streak=0;startRound();}
+function retry(){
+  session[qType]={c:0,t:0};streak=0;controlIndex=0;controlMistakes=[];controlProductsDone=0;
+  if(quizMode==="training")trainingSeen[qType]=[];
+  startRound();
+}
 
-/* ================= КОНФЕТТИ ================= */
-function confetti(){
-  const box=document.getElementById("confetti"),cols=["#E51A2E","#F5A623","#ffffff","#4caf50"];
-  for(let i=0;i<60;i++){const c=document.createElement("div");c.className="cf";
-    c.style.left=Math.random()*100+"vw";c.style.background=cols[Math.floor(Math.random()*cols.length)];
-    c.style.width=(6+Math.random()*8)+"px";c.style.height=(8+Math.random()*10)+"px";
-    c.style.animationDuration=(1.2+Math.random()*1.6)+"s";c.style.animationDelay=(Math.random()*.5)+"s";
-    box.appendChild(c);setTimeout(()=>c.remove(),3600);}
-}
+/* ================= БАЗА ЗНАНИЙ: КАЛЬЯН ================= */
+const HOOKAH_PARTS=[
+{title:"Колба",text:"Нижняя ёмкость, в которую наливают воду. В неё опускается погружная часть шахты. Вода закрывает её конец на небольшую глубину и служит жидкостным затвором: при затяжке воздух проходит через воду и далее по системе.",tip:"Важны устойчивость колбы, герметичность соединения и достаточный уровень воды. Слишком высокий уровень может сделать тягу тяжелее и привести к попаданию воды в шланг."},
+{title:"Шахта",text:"Центральная металлическая или комбинированная часть кальяна. Через неё поток проходит от чаши вниз к колбе. В конструкции могут быть декоративные элементы, коннекторы и внутренние каналы.",tip:"При сборке проверьте, чтобы соединения были чистыми и плотно состыкованными: подсос воздуха ухудшает герметичность."},
+{title:"Погружная трубка",text:"Нижняя часть шахты, которая уходит в колбу ниже уровня воды. Через неё поток выходит в воду. В некоторых моделях на конце установлен диффузор.",tip:"Положение конца трубки относительно воды влияет на звук и сопротивление тяге."},
+{title:"Диффузор",text:"Насадка с отверстиями на конце погружной трубки. Она разделяет поток на множество мелких пузырьков, обычно делая звук тише и меняя ощущение тяги.",tip:"Диффузор бывает съёмным или встроенным. Его наличие зависит от модели кальяна."},
+{title:"Блюдце",text:"Площадка под чашей, расположенная на верхней части шахты. На неё можно временно положить щипцы или стряхнуть пепел с угля. Блюдце также защищает поверхности от случайно упавших частиц.",tip:"Блюдце не предназначено для хранения раскалённых углей без присмотра."},
+{title:"Коннектор чаши и уплотнитель",text:"Соединение, на которое устанавливается чаша. Уплотнитель помогает обеспечить плотную посадку чаши и не допустить подсоса воздуха.",tip:"Размеры коннекторов и уплотнителей различаются. При подборе ориентируются на конкретную модель и посадочный диаметр."},
+{title:"Шланг",text:"Гибкий канал, по которому пользователь втягивает дымовоздушную смесь. Подключается к порту шахты через коннектор; в некоторых моделях портов несколько.",tip:"Шланги бывают моющиеся и немоющиеся. Совместимость определяется диаметром и типом коннектора."},
+{title:"Мундштук",text:"Наконечник шланга, который пользователь держит во рту. Может быть индивидуальным одноразовым или многоразовым аксессуаром.",tip:"Соблюдайте гигиену и используйте индивидуальные мундштуки в соответствии с правилами заведения."},
+{title:"Клапан продувки",text:"Клапан позволяет выдуть застоявшийся дым из колбы. При выдохе шарик внутри клапана смещается и открывает выход воздуху; при обычной затяжке закрывает его.",tip:"Если клапан не продувается, проверьте шарик, его посадочное место и чистоту канала."},
+{title:"Порт шланга и коннектор",text:"Узел, через который шланг соединяется с шахтой. Бывает посадочным, магнитным или резьбовым — в зависимости от модели.",tip:"При подборе аксессуаров проверяйте тип и размер соединения, а не только внешний вид."},
+{title:"Уплотнители колбы и соединений",text:"Силиконовые или резиновые кольца и манжеты, которые обеспечивают герметичность между колбой, шахтой, шлангом и другими узлами.",tip:"Изношенный, перекрученный или неподходящий уплотнитель часто становится причиной подсоса воздуха."},
+{title:"Система нагрева: фольга или калауд",text:"Над чашей располагают фольгу с отверстиями либо устройство управления жаром (HMD, часто называют калауд). Они отделяют табак от углей и помогают управлять передачей тепла.",tip:"Калауд — аксессуар для управления жаром, а не обязательная часть каждого кальяна. Способ подготовки зависит от чаши и системы нагрева."}
+];
+const HOOKAH_BOWLS=[
+{title:"Классическая чаша (турка)",text:"Чаша с центральным отверстием внизу и относительно ровным или слегка наклонным дном. Смесь располагается вокруг отверстия; важно не перекрывать его табаком или слишком плотной укладкой.",tip:"Подходит для разных способов укладки, но результат зависит от формы чаши, смеси и контроля жара."},
+{title:"Фанел",text:"Чаша с центральным выступом (шпилем), в котором расположено отверстие или несколько отверстий сбоку. Сок смеси остаётся внутри чаши и меньше стекает в шахту.",tip:"При укладке не закрывайте боковые отверстия выступа. Фанелы часто используют с влажными смесями, но совместимость зависит от конкретной чаши."},
+{title:"Вортекс",text:"Чаша с центральным выступом и отверстиями, расположенными по его бокам. По принципу конструкции напоминает фанел, но форма и расположение отверстий отличаются.",tip:"Следите, чтобы смесь не забивала отверстия. Геометрия у производителей может различаться."},
+{title:"Убивашка",text:"Разговорное название чаши с несколькими отверстиями в нижней части, обычно рассчитанной на интенсивную тягу и определённый способ укладки. Геометрия сильно зависит от производителя.",tip:"Не ориентируйтесь только на название: уточняйте форму, количество и расположение отверстий конкретной модели."},
+{title:"Форма и глубина чаши",text:"Чаши отличаются диаметром, глубиной, толщиной стенок и объёмом. Более глубокая чаша обычно вмещает больше смеси, но расход и продолжительность сессии зависят также от плотности укладки и нагрева.",tip:"При консультации уточняйте, что важнее покупателю: привычная укладка, конкретная система нагрева, объём смеси или удобство ухода."},
+{title:"Глиняные чаши",text:"Изготавливаются из разных видов глины. Материал и обжиг влияют на теплоёмкость, прогрев и поведение чаши. Глазурованные и неглазурованные поверхности могут по-разному удерживать запахи и очищаться.",tip:"Универсального правила для всех глин нет: ориентируйтесь на рекомендации производителя."},
+{title:"Керамические чаши",text:"Чаши из керамических масс с различными видами глазури. Обычно имеют гладкую поверхность и широкий выбор форм и дизайнов.",tip:"Проверяйте качество глазури, отсутствие сколов и рекомендации по использованию с углями и HMD."},
+{title:"Силиконовые чаши",text:"Гибкие чаши из термостойкого силикона. Могут быть удобны в уходе и менее хрупки при падении, но тепловые характеристики отличаются от глиняных и керамических чаш.",tip:"Используйте только изделия, предназначенные производителем для кальяна и соответствующего нагрева."},
+{title:"Совместимость с калаудом",text:"Для HMD важны диаметр верхнего борта, форма чаши и устойчивость посадки. Устройство должно стоять ровно и не шататься.",tip:"Перед рекомендацией проверяйте размеры чаши и рекомендации производителя HMD. Не всякая чаша подходит к любому калауду."}
+];
 
 /* ================= ИНФО ================= */
 let infoCat=null,infoFilter="Все";
@@ -603,7 +779,7 @@ function openCat(cat){
 }
 function buildFilters(){
   const w=document.getElementById("infoFilters");w.innerHTML="";
-  const list=infoCat==="pods"?["Все",...BRANDS]:["Все",...STR];
+  const list=infoCat==="pods"?["Все",...BRANDS]:infoCat==="tobacco"?["Все",...STR]:["Все"];
   list.forEach(f=>{
     const c=document.createElement("button");
     c.className="chip"+(f===infoFilter?" active":"");c.textContent=f;
@@ -612,13 +788,17 @@ function buildFilters(){
 }
 function renderInfo(){
   const g=document.getElementById("infoGrid");g.innerHTML="";
-  if(infoCat==="pods"){
+  if(infoCat==="hookah"||infoCat==="bowls"){
+    const entries=infoCat==="hookah"?HOOKAH_PARTS:HOOKAH_BOWLS;
+    entries.forEach((item,i)=>{const c=document.createElement("article");c.className="info-detail-card";c.style.animationDelay=(i*.04)+"s";c.innerHTML=`<span class="part-no">${String(i+1).padStart(2,"0")}</span><h3>${item.title}</h3><p>${item.text}</p><div class="tip">${item.tip}</div>`;g.appendChild(c);});
+  }else if(infoCat==="pods"){
     PODS.filter(p=>infoFilter==="Все"||p.b===infoFilter).forEach((p,i)=>{
       const c=document.createElement("div");c.className="card";c.style.animationDelay=(i*.04)+"s";
       c.innerHTML=`<img alt="${p.n}"><h3>${p.n}</h3>
         <span class="badge b-brand">${p.b}</span>
         <p><b>Мощность:</b> ${p.pow}</p>
         <p><b>Аккумулятор:</b> ${p.bat}</p>
+        <p><b>Тип активации:</b> ${p.draw}</p>
         <p><b>Сопротивление:</b> ${p.res}</p>
         <p><b>Испарители:</b> ${p.d}</p>`;
       g.appendChild(c);setPhoto(c.querySelector("img"),"img_pod",p.p);});
